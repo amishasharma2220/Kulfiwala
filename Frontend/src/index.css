@@ -162,10 +162,13 @@
 }
 
 /* ---------- Homepage hero ---------- */
-/* Background settles in with a very slight zoom-out on page load */
-.hero-bg {
-  animation: heroZoom 2.4s cubic-bezier(0.2, 0.65, 0.25, 1) both;
-  transform-origin: 70% 50%;
+/* The video stays invisible until it is really playing, then fades in over the poster photo */
+.hero-video {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-video.is-playing {
+  opacity: 1;
 }
 /* Copy rises in, one line after another (delays set inline) */
 .hero-rise {
@@ -188,17 +191,12 @@
   transform: translateY(0);
 }
 
-@keyframes heroZoom {
-  from { transform: scale(1.06); }
-  to { transform: scale(1); }
-}
 @keyframes heroRise {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg,
   .hero-rise {
     animation: none;
     opacity: 1;
