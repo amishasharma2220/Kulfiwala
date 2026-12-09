@@ -160,3 +160,51 @@
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* ---------- Homepage hero ---------- */
+/* Background settles in with a very slight zoom-out on page load */
+.hero-bg {
+  animation: heroZoom 2.4s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  transform-origin: 70% 50%;
+}
+/* Copy rises in, one line after another (delays set inline) */
+.hero-rise {
+  animation: heroRise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Buttons: a gentle lift; the primary one deepens its warm glow */
+.hero-cta {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px hsl(36 85% 50% / 0.55);
+}
+.hero-cta-ghost:hover {
+  background-color: hsl(var(--kulfi-cream) / 0.1);
+  border-color: hsl(var(--kulfi-cream) / 0.9);
+  box-shadow: none;
+}
+.hero-cta:active {
+  transform: translateY(0);
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg,
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .hero-cta:hover {
+    transform: none;
+  }
+}

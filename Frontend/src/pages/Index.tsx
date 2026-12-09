@@ -1,54 +1,18 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Truck, Award, Clock, Heart, Leaf, Star } from "lucide-react";
-import heroImg from "@/assets/hero-kulfi.jpg";
 import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import HowItsMade from "@/components/HowItsMade";
 import Testimonials from "@/components/Testimonials";
-import { useAuth } from "@/context/AuthContext";
+import HeroSection from "@/components/HeroSection";
 
 const Index = () => {
   const badged = products.filter((p) => p.badge);
   const featured = (badged.length >= 4 ? badged : products).slice(0, 6);
-  const { user } = useAuth();
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImg} alt="Delicious kulfi collection" className="w-full h-full object-cover" width={1280} height={720} />
-          <div className="absolute inset-0 bg-kulfi-brown/60" />
-        </div>
-
-        <div className="relative container mx-auto px-4 py-24 md:py-36">
-          <div className="max-w-2xl">
-            <span className="inline-block bg-primary/20 text-primary-foreground text-sm font-bold px-4 py-1.5 rounded-full mb-4 font-body backdrop-blur-sm">
-              {user ? `👋 Hi, ${user?.name?.split(" ")[0] || "User"} — welcome back!` : "🍦 Handcrafted Since 1965"}
-            </span>
-            <h1 className="font-heading text-4xl md:text-6xl font-extrabold text-kulfi-cream leading-tight">
-              The Taste of <span className="gradient-hero bg-clip-text text-transparent">Tradition</span>
-            </h1>
-            <p className="mt-4 text-lg text-kulfi-cream/90 font-body max-w-lg">
-              Authentic Indian kulfi made with pure milk, saffron, and love. Every bite takes you back to the streets of Old Delhi.
-            </p>
-            <div className="flex flex-wrap gap-4 mt-8">
-              <Link
-                to="/menu"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full font-body font-bold text-lg hover:bg-primary/90 transition-colors shadow-warm"
-              >
-                Order Now <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link
-                to="/stores"
-                className="inline-flex items-center gap-2 border-2 border-kulfi-cream/50 text-kulfi-cream px-8 py-3 rounded-full font-body font-bold text-lg hover:bg-kulfi-cream/10 transition-colors"
-              >
-                Find a Store
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* Features */}
       <section className="py-16 bg-card">
