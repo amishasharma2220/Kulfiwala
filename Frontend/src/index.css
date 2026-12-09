@@ -206,3 +206,118 @@
     transform: none;
   }
 }
+
+/* ===== Kulfi story (scroll-driven section under the hero) ===== */
+.story-line {
+  position: absolute;
+  left: 5vw;
+  right: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  font-size: min(10.5vw, 19svh);
+}
+.story-line--start { text-align: left; }
+/* "IT'S   KULFI." — the words part around the kulfi */
+.story-line--split { display: flex; justify-content: space-between; align-items: baseline; font-size: min(10vw, 22svh); }
+.story-line--end { text-align: right; }
+.story-row { display: block; overflow: hidden; padding: 0.02em 0 0.08em; }
+.story-row-inner,
+.story-row-text { display: inline-block; will-change: transform; }
+
+.story-piece,
+.story-kulfi {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.story-piece img,
+.story-kulfi img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+.story-piece img { filter: blur(var(--blur, 0)); }
+.story-kulfi { width: calc(min(64svh, 60vw) * 459 / 988); }
+.story-kulfi img { filter: drop-shadow(0 34px 38px rgb(57 39 30 / 0.28)); }
+
+.story-label {
+  position: absolute;
+  left: 5vw;
+  bottom: 6svh;
+  max-width: 22rem;
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid #dda52b;
+  color: #39271e;
+}
+.story-label-title { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
+.story-label-body { font-family: "Nunito", sans-serif; font-size: 0.975rem; line-height: 1.45; opacity: 0.8; }
+
+.story-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.story-fade { background: linear-gradient(180deg, transparent, hsl(var(--card)) 92%); }
+.story-end {
+  position: absolute;
+  left: 5vw;
+  right: 5vw;
+  bottom: 7svh;
+  z-index: 2;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 34rem;
+}
+.story-end-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+  line-height: 1.12;
+  color: #39271e;
+}
+.story-ghost { border-color: rgb(57 39 30 / 0.35); color: #39271e; transition: border-color 0.3s ease, background-color 0.3s ease; }
+.story-ghost:hover { border-color: #39271e; background-color: rgb(57 39 30 / 0.05); }
+
+@media (orientation: portrait) {
+  /* the commercial keeps its 4:5 frame and melts into the backdrop above and below */
+  .story-canvas {
+    inset: auto 0 auto 0;
+    top: 50%;
+    height: min(100%, 125vw);
+    transform: translateY(-50%);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+
+@media (max-width: 767px) {
+  .story-line { top: 12%; transform: none; font-size: 15vw; }
+  .story-line--split { flex-direction: column; align-items: center; font-size: 15vw; }
+  .story-kulfi { width: calc(46svh * 459 / 988); }
+  .story-piece img { filter: none; }
+  .story-label { right: 5vw; bottom: 4svh; max-width: none; }
+  .story-label-title { font-size: 1.15rem; }
+  .story-label-body { font-size: 0.9rem; }
+  .story-end { bottom: 5svh; }
+}
+
+/* reduced-motion composition */
+.story-static-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: clamp(2.2rem, 6.5vw, 5.5rem);
+  line-height: 0.95;
+  margin: 0 auto;
+}
+.story-label--static { position: static; max-width: none; }
+.story-end--static { position: static; max-width: none; padding: 2rem 5vw 3.5rem; background: hsl(var(--card)); }

@@ -5,6 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import HowItsMade from "@/components/HowItsMade";
 import Testimonials from "@/components/Testimonials";
 import HeroSection from "@/components/HeroSection";
+import KulfiStory from "@/components/KulfiStory";
 
 const Index = () => {
   const badged = products.filter((p) => p.badge);
@@ -13,6 +14,9 @@ const Index = () => {
   return (
     <div>
       <HeroSection />
+
+      {/* Scroll-driven kulfi story */}
+      <KulfiStory />
 
       {/* Features */}
       <section className="py-16 bg-card">
@@ -40,7 +44,7 @@ const Index = () => {
       <HowItsMade />
 
       {/* Featured Products */}
-      <section className="py-16">
+      <section id="bestsellers" className="py-16 scroll-mt-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold">Our <span className="text-primary">Bestsellers</span></h2>
