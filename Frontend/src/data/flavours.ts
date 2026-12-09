@@ -44,16 +44,24 @@ export interface Flavour {
   key: string;
   /** catalogue id in data/products.tsx (and sku in backend/data/products.js) */
   productId: string;
-  /** big type behind the product, one word per entry */
+  /** short display name for the flavour list ("Classic Malai") */
+  label: string;
+  /** big type behind the product: two words part around the kulfi; a single
+   *  word (second entry "") sits whole behind it */
   title: [string, string];
+  /** phones show the title above the kulfi: rejoin a word that was only split
+   *  to part around it ("Man" + "go" -> "Mango") */
+  joinTitleOnPhone?: boolean;
   headline: string;
   theme: {
     /** stage background */
     bg: string;
     /** soft glow behind the product */
     highlight: string;
-    /** typography and controls */
+    /** copy and controls (keep >= 4.5:1 against bg) */
     ink: string;
+    /** oversized title colour, if it should differ from ink (large text, 3:1) */
+    title?: string;
   };
   /** cx/cy/w: fractions of the 16:9 scene frame; rot: fine alignment in degrees */
   kulfi: { src: string; width: number; height: number; alt: string; cx: number; cy: number; w: number; rot?: number };
@@ -64,10 +72,12 @@ export interface Flavour {
 
 const story = (n: string) => `/story/ingredients/${n}.webp`;
 const malai = (n: string) => `/flavours/malai/ingredients/${n}.webp`;
+const mango = (n: string) => `/flavours/mango/ingredients/${n}.webp`;
 
 export const flavours: Flavour[] = [
   {
     key: "kesar-pista",
+    label: "Kesar Pista",
     productId: "19",
     title: ["Kesar", "Pista"],
     headline: "A royal indulgence.",
@@ -100,6 +110,7 @@ export const flavours: Flavour[] = [
   },
   {
     key: "classic-malai",
+    label: "Classic Malai",
     productId: "6",
     title: ["Classic", "Malai"],
     headline: "The timeless classic.",
@@ -132,6 +143,51 @@ export const flavours: Flavour[] = [
       src: "/flavours/malai/malai-motion.mp4",
       srcSmall: "/flavours/malai/malai-motion-960.mp4",
       poster: "/flavours/malai/malai-scene.webp",
+    },
+  },
+  {
+    key: "mango",
+    label: "Mango",
+    productId: "4",
+    // parted around the kulfi like the other titles: whole, the kulfi hid the "N"
+    title: ["Man", "go"],
+    joinTitleOnPhone: true,
+    headline: "A bite of sunshine.",
+    // background matched to mango-motion.mp4's own backdrop so its feathered
+    // edge disappears; deeper ink keeps the copy above 4.5:1 on it
+    theme: { bg: "#DA9B37", highlight: "#EDB651", ink: "#5E2A04", title: "#984A0C" },
+    kulfi: {
+      src: "/flavours/mango/mango-kulfi.webp",
+      width: 459,
+      height: 989,
+      alt: "Mango kulfi on a wooden stick",
+      // measured against the stable frames of mango-motion.mp4 (outline overlap 98.5%)
+      cx: 0.5009,
+      cy: 0.5159,
+      w: 0.2212,
+      rot: 0.05,
+    },
+    ingredients: [
+      { src: mango("cube-a"), x: 30, y: 24, w: 8, rot: -14, layer: "mid", phone: true },
+      { src: mango("slice-a"), x: 77, y: 62, w: 13, rot: -20, layer: "front" },
+      { src: mango("cube-b"), x: 64, y: 14, w: 5.5, rot: 22, layer: "back" },
+      { src: mango("slice-c"), x: 71, y: 34, w: 10, rot: 28, layer: "mid", phone: true },
+      { src: mango("splash-a"), x: 37, y: 71, w: 12, rot: -8, layer: "back" },
+      { src: mango("splash-b"), x: 63, y: 74, w: 12, rot: 10, layer: "mid" },
+      { src: mango("cube-c"), x: 42, y: 12, w: 4, rot: 10, layer: "back", phone: true },
+      { src: mango("cube-d"), x: 22, y: 42, w: 9, rot: 30, layer: "front" },
+      { src: mango("slice-b"), x: 33, y: 52, w: 9, rot: -30, layer: "mid", phone: true },
+      { src: mango("drop-a"), x: 26, y: 62, w: 3, rot: 0, layer: "mid" },
+      { src: mango("drop-b"), x: 58, y: 9, w: 2.6, rot: 0, layer: "back" },
+      { src: mango("drop-c"), x: 74, y: 50, w: 2.8, rot: 0, layer: "mid", phone: true },
+      { src: mango("drop-d"), x: 47, y: 86, w: 2.4, rot: 0, layer: "back" },
+    ],
+    video: {
+      // frames 128-176 of the supplied clip played forward then back: the only
+      // stretch where the video's kulfi holds the exact pose of mango-kulfi.webp
+      src: "/flavours/mango/mango-motion.mp4",
+      srcSmall: "/flavours/mango/mango-motion-960.mp4",
+      poster: "/flavours/mango/mango-scene.webp",
     },
   },
 ];

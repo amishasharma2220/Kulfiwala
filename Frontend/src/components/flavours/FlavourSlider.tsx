@@ -100,8 +100,9 @@ const FlavourSlider = () => {
         slide: s,
         bg: bgs[i],
         kulfi: s.querySelector<HTMLElement>(".fs-kulfi")!,
-        wordL: s.querySelector<HTMLElement>(".fs-word--l .fs-word-inner")!,
-        wordR: s.querySelector<HTMLElement>(".fs-word--r .fs-word-inner")!,
+        // a single-word title has no right-hand word
+        wordL: s.querySelector<HTMLElement>(".fs-word--l .fs-word-inner, .fs-word--c .fs-word-inner")!,
+        wordR: s.querySelector<HTMLElement>(".fs-word--r .fs-word-inner"),
         type: s.querySelector<HTMLElement>(".fs-type")!,
         pieces: Array.from(s.querySelectorAll<HTMLElement>(".fs-piece")).filter((p) => getComputedStyle(p).display !== "none"),
         copy: Array.from(s.querySelectorAll<HTMLElement>(".fs-copy > *")),
@@ -229,7 +230,7 @@ const FlavourSlider = () => {
       const done = () => {
         gsap.set(out.slide, { autoAlpha: 0, zIndex: 1 });
         gsap.set(out.bg, { autoAlpha: 0, zIndex: 1 });
-        gsap.set([out.kulfi, out.wordL, out.wordR, ...out.pieces, ...out.copy], { clearProps: "transform,opacity,visibility" });
+        gsap.set([out.kulfi, out.wordL, out.wordR, ...out.pieces, ...out.copy].filter(Boolean), { clearProps: "transform,opacity,visibility" });
         gsap.set([out.type, inn.type], { clearProps: "clipPath" });
         gsap.set(inn.slide, { zIndex: 2 });
         gsap.set(inn.bg, { zIndex: 2 });
@@ -261,9 +262,9 @@ const FlavourSlider = () => {
 
       // outgoing scene: kulfi, then each word, then ingredients by depth
       tl.to(out.kulfi, { x: -dir * W * 0.85, rotation: -dir * 16, duration: 0.95, ease: "power3.inOut" }, 0)
-        .to(out.wordR, { x: -dir * W * 0.7, duration: 0.95, ease: "power3.inOut" }, dir > 0 ? 0 : 0.05)
         .to(out.wordL, { x: -dir * W * 0.55, duration: 0.95, ease: "power3.inOut" }, dir > 0 ? 0.05 : 0)
         .to(out.copy, { autoAlpha: 0, y: -14, duration: 0.3, stagger: 0.04, ease: "power1.in" }, 0);
+      if (out.wordR) tl.to(out.wordR, { x: -dir * W * 0.7, duration: 0.95, ease: "power3.inOut" }, dir > 0 ? 0 : 0.05);
       out.pieces.forEach((el, k) => {
         const s = SPEED[el.dataset.layer as FlavourLayer];
         tl.to(el, { x: -dir * W * s, rotation: -dir * 35, duration: 0.9, ease: "power2.in" }, Math.min(k * 0.02, 0.16));
@@ -271,9 +272,12 @@ const FlavourSlider = () => {
 
       // incoming scene
       tl.fromTo(inn.kulfi, { x: dir * W * 0.75, rotation: dir * 18 }, { x: 0, rotation: 0, duration: 0.95, ease: "power3.out" }, 0.22)
-        .fromTo(dir > 0 ? inn.wordL : inn.wordR, { x: dir * W * 0.5 }, { x: 0, duration: 0.95, ease: "expo.out" }, 0.16)
-        .fromTo(dir > 0 ? inn.wordR : inn.wordL, { x: dir * W * 0.62 }, { x: 0, duration: 0.95, ease: "expo.out" }, 0.24)
         .fromTo(inn.copy, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.07, ease: "power2.out" }, 0.66);
+      // titles: the word nearer the incoming side lands first
+      const words = [inn.wordL, inn.wordR].filter((w): w is HTMLElement => !!w);
+      (dir > 0 ? words : [...words].reverse()).forEach((w, k) =>
+        tl.fromTo(w, { x: dir * W * (0.5 + k * 0.12) }, { x: 0, duration: 0.95, ease: "expo.out" }, 0.16 + k * 0.08),
+      );
       inn.pieces.forEach((el, k) => {
         const layer = el.dataset.layer as FlavourLayer;
         const s = SPEED[layer];
@@ -328,10 +332,16 @@ const FlavourSlider = () => {
         const type = s.querySelector<HTMLElement>(".fs-type");
         if (!type || !kulfi) return;
         type.style.setProperty("--fs", "100px");
-        const widest = Math.max(...words.map((w) => w.offsetWidth)) || 1;
-        const room = phone ? W * 0.9 : W / 2 - kulfi.offsetWidth / 2 - W * 0.06;
-        const size = Math.min((room / widest) * 100, phone ? H * 0.085 : H * 0.24);
-        type.style.setProperty("--fs", `${Math.max(size, 28).toFixed(1)}px`);
+        const joined = phone && type.classList.contains("fs-type--join");
+        const widest = (joined ? words.reduce((sum, w) => sum + w.offsetWidth, 0) : Math.max(...words.map((w) => w.offsetWidth))) || 1;
+        const single = words.length === 1 || joined;
+        const room = phone || single ? W * 0.9 : W / 2 - kulfi.offsetWidth / 2 - W * 0.06;
+        const size = Math.min((room / widest) * 100, phone ? H * (single ? 0.12 : 0.085) : H * (single ? 0.3 : 0.24));
+        const fs = Math.max(size, 28);
+        type.style.setProperty("--fs", `${fs.toFixed(1)}px`);
+        // a rejoined title is centred as a whole, not on the seam between its parts
+        const shift = joined && words.length === 2 ? ((words[0].offsetWidth - words[1].offsetWidth) / 2) * (fs / 100) : 0;
+        type.style.setProperty("--join-shift", `${shift.toFixed(1)}px`);
       });
     };
     fit();
@@ -345,9 +355,8 @@ const FlavourSlider = () => {
     const cur = activeRef.current;
     const target = ((to % n) + n) % n;
     if (target === cur) return;
-    // shortest way round, so "next" always travels right-to-left
-    const forward = (target - cur + n) % n;
-    ctl.current?.go(target, forward <= n / 2 ? 1 : -1);
+    // picking a flavour further down the list travels right-to-left, like Next
+    ctl.current?.go(target, target > cur ? 1 : -1);
   }, []);
   const next = () => ctl.current?.go((activeRef.current + 1) % flavours.length, 1);
   const prev = () => ctl.current?.go((activeRef.current - 1 + flavours.length) % flavours.length, -1);
@@ -434,7 +443,7 @@ const FlavourSlider = () => {
               className="fs-slide"
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${flavours.length}: ${p?.name ?? f.title.join(" ")}`}
+              aria-label={`${i + 1} of ${flavours.length}: ${p?.name ?? f.label}`}
               aria-hidden={i !== active}
               {...(i !== active ? { inert: "" } : {})}
               style={{ ["--ink" as string]: f.theme.ink }}
@@ -446,13 +455,21 @@ const FlavourSlider = () => {
                 </div>
               )}
 
-              <div className="fs-type" aria-hidden="true">
-                <span className="fs-word fs-word--l">
-                  <span className="fs-word-inner">{f.title[0]}</span>
-                </span>
-                <span className="fs-word fs-word--r">
-                  <span className="fs-word-inner">{f.title[1]}</span>
-                </span>
+              <div className={`fs-type ${f.joinTitleOnPhone ? "fs-type--join" : ""}`} aria-hidden="true" style={{ ["--title" as string]: f.theme.title ?? f.theme.ink }}>
+                {f.title[1] ? (
+                  <>
+                    <span className="fs-word fs-word--l">
+                      <span className="fs-word-inner">{f.title[0]}</span>
+                    </span>
+                    <span className="fs-word fs-word--r">
+                      <span className="fs-word-inner">{f.title[1]}</span>
+                    </span>
+                  </>
+                ) : (
+                  <span className="fs-word fs-word--c">
+                    <span className="fs-word-inner">{f.title[0]}</span>
+                  </span>
+                )}
               </div>
 
               <div className="fs-frame fs-frame--kulfi" style={frame}>
@@ -517,15 +534,18 @@ const FlavourSlider = () => {
                   type="button"
                   className="fs-dot"
                   aria-current={i === active ? "true" : undefined}
-                  aria-label={`Show ${productFor(f)?.name ?? f.title.join(" ")}`}
+                  aria-label={`Show ${productFor(f)?.name ?? f.label}`}
                   onClick={() => go(i)}
                 >
                   <span className="fs-dot-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="fs-dot-name">{f.title.join(" ")}</span>
+                  <span className="fs-dot-name">{f.label}</span>
                 </button>
               </li>
             ))}
           </ol>
+          <p className="fs-count" aria-hidden="true">
+            <span>{String(active + 1).padStart(2, "0")}</span> / {String(flavours.length).padStart(2, "0")}
+          </p>
           <div className="fs-arrows">
             <button type="button" className="fs-arrow" onClick={prev} aria-label="Previous flavour">
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
