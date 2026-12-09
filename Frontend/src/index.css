@@ -321,3 +321,184 @@
 }
 .story-label--static { position: static; max-width: none; }
 .story-end--static { position: static; max-width: none; padding: 2rem 5vw 3.5rem; background: hsl(var(--card)); }
+
+/* ===== Find your flavour (horizontal flavour scenes) ===== */
+.fs-stage {
+  --kh: min(70svh, 92vw);
+  --cy: 50%;
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  touch-action: pan-y;
+  color: var(--ink);
+  outline: none;
+}
+.fs-stage:focus-visible { box-shadow: inset 0 0 0 3px hsl(var(--primary)); }
+.fs-bgs, .fs-bg, .fs-slide { position: absolute; inset: 0; }
+.fs-bg { will-change: transform; }
+.fs-wave { position: absolute; top: 0; height: 100%; width: 120px; }
+.fs-wave--left { right: 100%; }
+.fs-wave--right { left: 100%; }
+
+.fs-heading {
+  position: absolute;
+  z-index: 9;
+  left: 5vw;
+  top: calc(64px + clamp(1.25rem, 4svh, 2.75rem));
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.1vw, 2.1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+/* the 16:9 scene frame: the kulfi (and its video) are positioned inside it */
+.fs-frame {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  height: calc(var(--kh) / 0.8306);
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+}
+.fs-frame--media { z-index: 1; }
+.fs-frame--kulfi { z-index: 4; }
+.fs-video, .fs-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+}
+.fs-kulfi, .fs-piece { position: absolute; transform-origin: 0 0; will-change: transform; }
+.fs-float { position: relative; transform-origin: 0 0; }
+.fs-kulfi img, .fs-piece img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.fs-kulfi img { filter: drop-shadow(0 30px 34px rgb(57 39 30 / 0.22)); }
+.fs-piece--back { z-index: 1; }
+.fs-piece--mid { z-index: 3; }
+.fs-piece--front { z-index: 5; }
+.fs-piece--front img { filter: blur(1.5px); }
+
+/* oversized title, parted around the kulfi */
+.fs-type { position: absolute; inset: 0; z-index: 2; pointer-events: none; --fs: 120px; }
+.fs-word {
+  position: absolute;
+  top: var(--cy);
+  transform: translateY(-50%);
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: var(--fs);
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--ink);
+  mix-blend-mode: multiply;
+}
+.fs-word--l { right: calc(50% + var(--kh) * 0.2325 + 3vw); }
+.fs-word--r { left: calc(50% + var(--kh) * 0.2325 + 3vw); }
+.fs-word-inner { display: inline-block; will-change: transform; }
+
+/* copy + shopping */
+.fs-copy {
+  position: absolute;
+  z-index: 6;
+  left: 5vw;
+  bottom: clamp(2rem, 7svh, 4.5rem);
+  max-width: min(25rem, 32vw);
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink);
+}
+.fs-eyebrow { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.fs-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.1; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.fs-price { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 1.05rem; }
+.fs-desc { font-family: "Nunito", sans-serif; font-size: 1rem; line-height: 1.5; opacity: 0.85; }
+.fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.35rem; }
+.fs-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.5rem;
+  background: var(--ink);
+  color: #fff8ec;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+}
+.fs-add:hover { box-shadow: 0 14px 28px -12px rgb(57 39 30 / 0.55); }
+.fs-add:disabled { opacity: 0.5; }
+.fs-explore { font-family: "Nunito", sans-serif; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+/* controls */
+.fs-controls {
+  position: absolute;
+  z-index: 9;
+  right: 5vw;
+  bottom: clamp(2rem, 7svh, 4.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  color: var(--ink);
+}
+.fs-dots { display: flex; gap: 1.25rem; }
+.fs-dot { display: grid; gap: 0.15rem; text-align: left; font-family: "Nunito", sans-serif; opacity: 0.55; transition: opacity 0.3s ease; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.fs-dot[aria-current="true"] { opacity: 1; border-bottom-color: currentColor; }
+.fs-dot:hover { opacity: 1; }
+.fs-dot-num { font-size: 0.75rem; font-weight: 800; }
+.fs-dot-name { font-size: 0.95rem; font-weight: 700; }
+.fs-arrows { display: flex; gap: 0.6rem; }
+.fs-arrow {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  width: 3rem;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.fs-arrow:hover { background: var(--ink); color: #fff8ec; }
+.fs-arrow:active { transform: scale(0.94); }
+.fs-dot:focus-visible, .fs-arrow:focus-visible, .fs-add:focus-visible, .fs-explore:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.fs-edge { position: absolute; left: 0; width: 100%; height: clamp(22px, 3.5vw, 56px); z-index: 10; fill: hsl(var(--card)); pointer-events: none; }
+.fs-edge--top { top: -1px; }
+.fs-edge--bottom { bottom: -1px; }
+
+@media (max-width: 767px) {
+  .fs-stage { --kh: 37svh; --cy: 52%; min-height: 640px; }
+  .fs-heading { font-size: 1.15rem; top: calc(64px + 1.25rem); }
+  .fs-word { left: 50% !important; right: auto !important; transform: translateX(-50%); top: auto; }
+  .fs-word--l { top: calc(64px + 3.6rem); }
+  .fs-word--r { top: calc(64px + 3.6rem + var(--fs) * 0.86); }
+  .fs-piece--front img { filter: none; }
+  .fs-piece--wide { display: none; }
+  .fs-copy { left: 5vw; right: 5vw; max-width: none; bottom: 5.5rem; gap: 0.35rem; }
+  .fs-desc { font-size: 0.9rem; }
+  .fs-add { padding: 0.7rem 1.25rem; }
+  .fs-controls { left: 5vw; right: 5vw; bottom: 1.5rem; justify-content: space-between; }
+  .fs-dot-num { display: none; }
+  .fs-arrow { height: 2.75rem; width: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-arrow, .fs-dot { transition: none; }
+}
+@media (max-width: 767px) and (max-height: 780px) {
+  .fs-stage { --kh: 33svh; --cy: 50%; }
+}

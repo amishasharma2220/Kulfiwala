@@ -16,6 +16,7 @@ import kulfiCoconut from "@/assets/kulfi-coconut.jpg";
 import kulfiSitaphal from "@/assets/kulfi-sitaphal.jpg";
 import kulfiButterscotch from "@/assets/kulfi-butterscotch.jpg";
 import kulfiDryfruit from "@/assets/kulfi-dryfruit.jpg";
+import kulfiKesarPista from "@/assets/kulfi-kesar-pista.jpg";
 
 export interface Product {
   id: string;
@@ -34,6 +35,7 @@ export const products: Product[] = [
   { id: "6", name: "Malai Kulfi", description: "Traditional creamy malai with cardamom", price: 75, image: kulfiMalai, category: "Classic" },
   { id: "10", name: "Elaichi Kulfi", description: "Aromatic cardamom kulfi with a fragrant twist", price: 80, image: kulfiElaichi, category: "Classic" },
   { id: "12", name: "Badam Kulfi", description: "Creamy almond kulfi loaded with sliced nuts", price: 90, image: kulfiBadam, category: "Classic" },
+  { id: "19", name: "Kesar Pista Kulfi", description: "Saffron kulfi loaded with crushed pistachios", price: 80, image: kulfiKesarPista, category: "Classic" },
   { id: "17", name: "Rabri Kulfi", description: "Luscious rabri-layered kulfi with golden strands", price: 95, image: kulfiRabri, category: "Classic", badge: "Chef's Pick" },
 
   // Fruity

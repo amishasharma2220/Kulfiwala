@@ -20,6 +20,7 @@ const products = [
   { sku: "16", name: "Butterscotch Kulfi", price: 95, category: "Modern", description: "Caramel butterscotch kulfi with crunchy bits" },
   { sku: "17", name: "Rabri Kulfi", price: 95, category: "Classic", description: "Luscious rabri-layered kulfi with golden strands" },
   { sku: "18", name: "Coconut Kulfi", price: 85, category: "Fruity", description: "Tropical coconut kulfi with shredded coconut" },
+  { sku: "19", name: "Kesar Pista Kulfi", price: 80, category: "Classic", description: "Saffron kulfi loaded with crushed pistachios" },
 ];
 
 export const DELIVERY_FEE = 40;

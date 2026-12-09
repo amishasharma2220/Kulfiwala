@@ -6,6 +6,7 @@ import HowItsMade from "@/components/HowItsMade";
 import Testimonials from "@/components/Testimonials";
 import HeroSection from "@/components/HeroSection";
 import KulfiStory from "@/components/KulfiStory";
+import FlavourSlider from "@/components/flavours/FlavourSlider";
 
 const Index = () => {
   const badged = products.filter((p) => p.badge);
@@ -17,6 +18,9 @@ const Index = () => {
 
       {/* Scroll-driven kulfi story */}
       <KulfiStory />
+
+      {/* Find your flavour — horizontal flavour scenes */}
+      <FlavourSlider />
 
       {/* Features */}
       <section className="py-16 bg-card">

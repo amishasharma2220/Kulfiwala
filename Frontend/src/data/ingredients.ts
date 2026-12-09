@@ -22,6 +22,7 @@ export const ingredientsByProductId: Record<string, string[]> = {
   "16": ["Full-cream milk", "Sugar", "Caramel", "Butterscotch chips"],
   "17": ["Full-cream milk", "Sugar", "Rabri (sweetened condensed milk)", "Saffron strands"],
   "18": ["Full-cream milk", "Sugar", "Shredded coconut", "Coconut milk"],
+  "19": ["Full-cream milk", "Sugar", "Saffron", "Pistachios"],
 };
 
 export const getIngredients = (id: string): string[] =>

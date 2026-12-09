@@ -1,0 +1,137 @@
+/**
+ * Flavour slider configuration ("Find your flavour" on the homepage).
+ *
+ * Each entry describes one cinematic scene. The animation system in
+ * components/flavours/FlavourSlider.tsx is fully data-driven, so adding Mango,
+ * Rose, Paan… means supplying assets and appending an entry here: nothing in
+ * the slider code is specific to these two flavours.
+ *
+ * Name, price and description shown on the slide come from the real catalogue
+ * (data/products.tsx) through `productId`, so they can never drift from the
+ * menu or from what the backend charges.
+ *
+ * Coordinates
+ * - The kulfi lives in a 16:9 "scene frame" (the same frame as the optional
+ *   motion video). `kulfi.cx/cy/w` are fractions of that frame, which lets a
+ *   transparent kulfi sit pixel-exact on top of the kulfi inside the video.
+ * - Ingredients are placed in % of the full-screen stage; `w` is in vmin.
+ * - `layer` sets depth: back (behind the big type, slowest), mid, front
+ *   (in front of the kulfi, fastest, slightly out of focus).
+ */
+
+export type FlavourLayer = "back" | "mid" | "front";
+
+export interface FlavourIngredient {
+  src: string;
+  x: number;
+  y: number;
+  w: number;
+  rot: number;
+  layer: FlavourLayer;
+  /** also shown on phones (phones get a lighter composition) */
+  phone?: boolean;
+}
+
+export interface FlavourVideo {
+  src: string;
+  /** smaller encode used on narrow screens */
+  srcSmall?: string;
+  /** poster and static fallback (same framing as the video) */
+  poster: string;
+}
+
+export interface Flavour {
+  key: string;
+  /** catalogue id in data/products.tsx (and sku in backend/data/products.js) */
+  productId: string;
+  /** big type behind the product, one word per entry */
+  title: [string, string];
+  headline: string;
+  theme: {
+    /** stage background */
+    bg: string;
+    /** soft glow behind the product */
+    highlight: string;
+    /** typography and controls */
+    ink: string;
+  };
+  /** cx/cy/w: fractions of the 16:9 scene frame; rot: fine alignment in degrees */
+  kulfi: { src: string; width: number; height: number; alt: string; cx: number; cy: number; w: number; rot?: number };
+  ingredients: FlavourIngredient[];
+  /** optional motion layer, revealed once the slide has settled */
+  video?: FlavourVideo;
+}
+
+const story = (n: string) => `/story/ingredients/${n}.webp`;
+const malai = (n: string) => `/flavours/malai/ingredients/${n}.webp`;
+
+export const flavours: Flavour[] = [
+  {
+    key: "kesar-pista",
+    productId: "19",
+    title: ["Kesar", "Pista"],
+    headline: "A royal indulgence.",
+    theme: { bg: "#E9C66F", highlight: "#F5D77F", ink: "#79501D" },
+    kulfi: {
+      src: "/story/signature-kulfi.webp",
+      width: 459,
+      height: 988,
+      alt: "Kesar pista kulfi on a wooden stick, topped with crushed pistachio and saffron strands",
+      cx: 0.5,
+      cy: 0.513,
+      w: 0.2168,
+    },
+    ingredients: [
+      { src: story("pista-01"), x: 29, y: 22, w: 9, rot: -24, layer: "mid", phone: true },
+      { src: story("pista-04"), x: 71, y: 28, w: 8, rot: 32, layer: "mid", phone: true },
+      { src: story("pista-07"), x: 79, y: 62, w: 12, rot: -18, layer: "front" },
+      { src: story("pista-02"), x: 61, y: 13, w: 6, rot: 64, layer: "back" },
+      { src: story("pista-12"), x: 36, y: 60, w: 3.5, rot: 20, layer: "mid", phone: true },
+      { src: story("pista-16"), x: 44, y: 11, w: 1.6, rot: 0, layer: "back" },
+      { src: story("pista-20"), x: 58, y: 77, w: 1.4, rot: 0, layer: "back", phone: true },
+      { src: story("kesar-01"), x: 23, y: 42, w: 11, rot: -12, layer: "front" },
+      { src: story("kesar-02"), x: 74, y: 45, w: 8, rot: 22, layer: "mid", phone: true },
+      { src: story("kesar-07"), x: 41, y: 81, w: 7, rot: 12, layer: "back" },
+      { src: story("kesar-13"), x: 66, y: 20, w: 6, rot: 80, layer: "back" },
+      { src: story("elaichi-01"), x: 65, y: 71, w: 8, rot: -25, layer: "mid", phone: true },
+      { src: story("elaichi-05"), x: 34, y: 31, w: 5, rot: 70, layer: "back" },
+      { src: story("elaichi-10"), x: 58, y: 57, w: 2.6, rot: 40, layer: "mid" },
+    ],
+  },
+  {
+    key: "classic-malai",
+    productId: "6",
+    title: ["Classic", "Malai"],
+    headline: "The timeless classic.",
+    // background matched to the motion video's own backdrop so it melts in
+    theme: { bg: "#F4EDE0", highlight: "#FFF4DB", ink: "#76503A" },
+    kulfi: {
+      src: "/flavours/malai/malai-kulfi.webp",
+      width: 459,
+      height: 989,
+      alt: "Classic malai kulfi on a wooden stick",
+      // measured against malai-motion.mp4 (silhouette overlap 99%)
+      cx: 0.5009,
+      cy: 0.513,
+      w: 0.2168,
+      rot: -0.45,
+    },
+    ingredients: [
+      { src: malai("elaichi-pod-a"), x: 29, y: 24, w: 8, rot: -20, layer: "mid", phone: true },
+      { src: malai("elaichi-open-a"), x: 76, y: 60, w: 10, rot: 18, layer: "front" },
+      { src: malai("elaichi-pod-b"), x: 66, y: 15, w: 6, rot: 40, layer: "back" },
+      { src: malai("elaichi-open-b"), x: 70, y: 36, w: 7, rot: -30, layer: "mid", phone: true },
+      { src: malai("elaichi-seed"), x: 41, y: 13, w: 3, rot: 20, layer: "back", phone: true },
+      { src: malai("drop-a"), x: 33, y: 47, w: 4.5, rot: 8, layer: "mid", phone: true },
+      { src: malai("drop-b"), x: 40, y: 79, w: 4, rot: -8, layer: "back" },
+      { src: malai("drop-c"), x: 22, y: 38, w: 5.5, rot: 6, layer: "front" },
+      { src: malai("splash-a"), x: 62, y: 78, w: 12, rot: 0, layer: "back", phone: true },
+      { src: malai("splash-b"), x: 36, y: 64, w: 10, rot: -4, layer: "mid" },
+    ],
+    video: {
+      src: "/flavours/malai/malai-motion.mp4",
+      srcSmall: "/flavours/malai/malai-motion-960.mp4",
+      poster: "/flavours/malai/malai-scene.webp",
+    },
+  },
+];
