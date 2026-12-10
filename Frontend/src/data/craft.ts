@@ -1,59 +1,91 @@
 /**
  * "The Art of Kulfi Making" (homepage, after the Features strip).
  *
- * Four chapters, each one approved campaign photograph (public/craft, 4:3,
- * 1152 x 864) with its copy. components/craft/ArtOfKulfiMaking.tsx renders
- * them; nothing there is chapter-specific.
+ * One continuous, scroll-scrubbed kulfi commercial in seven stages. The
+ * pictures are a pre-rendered WebP frame sequence (public/craft/seq), built
+ * offline from the approved campaign photographs and videos onto one ivory
+ * set; components/craft/ArtOfKulfiMaking.tsx draws them on a canvas and swaps
+ * the copy below as the reader scrolls.
+ *
+ * `from` is where each stage starts on the commercial's own timeline (0 to 1).
+ * The frames were rendered against these numbers, so change them together.
  *
  * The copy is proposed marketing copy. Lines that describe how the kulfi is
- * actually made (fresh milk, slow simmering, made by hand, traditional moulds)
- * need the business to confirm them before publishing.
+ * actually made (slow simmering, traditional moulds, slow freezing) need the
+ * business to confirm them before publishing.
  */
 
-export interface CraftChapter {
+export interface CraftStage {
   key: string;
-  /** "THE INGREDIENTS" (the number is added from the position) */
-  label: string;
   heading: string;
   body: string;
-  image: { src: string; alt: string; width: number; height: number };
+  /** start of the stage on the commercial timeline, 0 to 1 */
+  from: number;
+  /** a still of the stage, used when the animation is off */
+  still: { alt: string };
 }
 
-const photo = (name: string, alt: string) => ({ src: `/craft/${name}.webp`, alt, width: 1152, height: 864 });
-
-export const craftChapters: CraftChapter[] = [
+export const craftStages: CraftStage[] = [
   {
-    key: "ingredients",
-    label: "The Ingredients",
+    key: "purity",
     heading: "It begins with purity.",
-    body: "Fresh milk. Fragrant spices. Carefully selected ingredients. Every great kulfi begins with the simplest things.",
-    image: photo(
-      "craft-01-ingredients",
-      "Milk poured from a hammered brass jug into a brass kadhai, with saffron, pistachios and green cardamom on a stone counter",
-    ),
+    body: "Every indulgence begins with something pure.",
+    from: 0,
+    still: { alt: "Milk poured from a hammered brass jug into a brass kadhai" },
   },
   {
-    key: "slow-craft",
-    label: "The Slow Craft",
+    key: "time",
     heading: "Good things take time.",
-    body: "Slowly simmered to develop the rich, unmistakably creamy texture that makes traditional kulfi so special.",
-    image: photo("craft-02-slow-craft", "Milk simmering in a brass kadhai over a stove, stirred with a wooden spoon"),
+    body: "Slowly simmered for a rich, creamy texture.",
+    from: 0.14,
+    still: { alt: "Milk in a brass kadhai, stirred with a wooden ladle" },
   },
   {
     key: "tradition",
-    label: "The Tradition",
-    heading: "Crafted by hand. Rooted in heritage.",
-    body: "Carefully poured into traditional moulds, carrying forward the timeless art of Indian kulfi making.",
-    image: photo("craft-03-tradition", "Hands pouring the thickened milk from a brass lota into a rack of metal kulfi moulds"),
+    heading: "Infused with tradition.",
+    body: "Saffron, pistachios and aromatic cardamom.",
+    from: 0.28,
+    still: { alt: "Saffron strands, pistachios and green cardamom falling into the kadhai" },
   },
   {
-    key: "final-indulgence",
-    label: "The Final Indulgence",
-    heading: "Worth every moment.",
-    body: "Rich, creamy and unmistakably Indian. A little indulgence, perfected with patience and made to be savoured.",
-    image: photo(
-      "craft-04-final-indulgence",
-      "Two saffron and pistachio kulfis on a brass plate, with the kulfi moulds in the background",
-    ),
+    key: "poured",
+    heading: "Poured with care.",
+    body: "Carefully poured into traditional moulds.",
+    from: 0.44,
+    still: { alt: "The thickened milk poured from the kadhai into a rack of metal kulfi moulds" },
+  },
+  {
+    key: "patience",
+    heading: "Patience makes perfection.",
+    body: "Slowly frozen into a timeless indulgence.",
+    from: 0.6,
+    still: { alt: "A rack of frosted kulfi moulds, filled and set" },
+  },
+  {
+    key: "unveiling",
+    heading: "The moment of unveiling.",
+    body: "A little moment worth waiting for.",
+    from: 0.74,
+    still: { alt: "A single kulfi sliding out of its upturned mould" },
+  },
+  {
+    key: "every-bite",
+    heading: "Tradition, in every bite.",
+    body: "Slowly crafted. Richly infused. A timeless taste of India.",
+    from: 0.88,
+    still: { alt: "A saffron and pistachio kulfi with pistachios and saffron strands around it" },
   },
 ];
+
+/** the frame sequences; only one set is downloaded, chosen by the layout */
+export const craftFrames = {
+  desktop: { dir: "/craft/seq/desktop", count: 300, width: 1280, height: 720 },
+  mobile: { dir: "/craft/seq/mobile", count: 200, width: 720, height: 720 },
+} as const;
+
+export type CraftFrameSet = keyof typeof craftFrames;
+
+export const craftFrameSrc = (set: CraftFrameSet, i: number) =>
+  `${craftFrames[set].dir}/${String(i + 1).padStart(3, "0")}.webp`;
+
+export const craftStillSrc = (set: CraftFrameSet, i: number) => `/craft/stills/${set}/${i + 1}.webp`;
