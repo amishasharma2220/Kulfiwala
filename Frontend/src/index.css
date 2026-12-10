@@ -544,3 +544,184 @@
 @media (max-width: 767px) and (max-height: 700px) {
   .fs-stage { --kh: 29svh; --cy: 49%; }
 }
+
+/* ---------------------------------------------------------------
+   The Signature Six (components/signature/SignatureSix.tsx)
+   A studio backdrop in warm ivory; the six kulfis open into a fan.
+   --------------------------------------------------------------- */
+.s6 { position: relative; color: #49301F; background: hsl(var(--card)); }
+.s6-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  padding: calc(4rem + 3.5vh) 4vw 4.5vh;
+  overflow: hidden;
+}
+/* soft studio light: bright where the kulfis hang, warmer towards the edges,
+   and the site's card colour at the very top and bottom so the slider's wave
+   and the section below run straight on */
+.s6-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 57%, #FFFCF3 0%, #FCF7EC 34%, #F6EDDA 66%, #EFE2C7 100%);
+}
+.s6-backdrop::before, .s6-backdrop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16%;
+  pointer-events: none;
+}
+.s6-backdrop::before { top: 0; background: linear-gradient(hsl(var(--card)), hsl(var(--card) / 0)); }
+.s6-backdrop::after { bottom: 0; background: linear-gradient(hsl(var(--card) / 0), hsl(var(--card))); }
+/* a whisper of grain keeps the light from banding like a digital gradient */
+.s6-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .14 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.s6-head { position: relative; z-index: 2; text-align: center; }
+.s6-eyebrow {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #7E5F2E; /* the brief's #92703D, deepened to 4.5:1 for small type */
+}
+.s6-title {
+  margin-top: 0.9rem;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4.4vw, 4.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: #49301F;
+  overflow: hidden; /* masks the rising line */
+  padding-bottom: 0.06em;
+}
+.s6-title-inner { display: inline-block; }
+.s6-sub {
+  margin-top: 0.85rem;
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  color: #7A6045;
+}
+
+.s6-fan {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: min(88vw, 1640px);
+  min-height: 0;
+  margin: 1vh 0 0;
+  padding: 0;
+  list-style: none;
+  --kh: min(44svh, 21.5vw);
+}
+.s6-item { position: absolute; inset: 0; pointer-events: none; }
+.s6-pose, .s6-ing, .s6-label { position: absolute; left: 50%; top: 50%; will-change: transform; }
+.s6-pose { z-index: 2; height: var(--kh); width: calc(var(--kh) * 459 / 988); }
+.s6-ing { width: calc(var(--w, 0.15) * var(--kh)); }
+.s6-ing--back { z-index: 1; }
+.s6-ing--front { z-index: 3; }
+.s6-rise, .s6-float, .s6-nudge, .s6-lift { display: block; position: relative; width: 100%; height: 100%; }
+.s6-ing img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgb(73 48 31 / 0.14)); }
+.s6-lift img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 22px 26px rgb(73 48 31 / 0.2)); }
+/* a slim pill along the kulfi's own axis (the cut-outs lean by --tilt inside their frame) */
+.s6-kulfi {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 21%;
+  height: 99%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 999px;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  -webkit-tap-highlight-color: transparent;
+}
+.s6-kulfi:focus-visible { outline: 2px solid #50341F; outline-offset: 10px; }
+
+/* hover / focus, once the fan has settled */
+.s6-lift, .s6-nudge { transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.2, 1), opacity 0.45s ease; }
+.s6[data-settled] .s6-item[data-active] .s6-lift { transform: translateY(-11px) scale(1.04); }
+.s6[data-settled] .s6-item[data-active] .s6-nudge { transform: translate(var(--hx), var(--hy)); }
+.s6[data-settled][data-hover] .s6-item:not([data-active]) .s6-lift,
+.s6[data-settled][data-hover] .s6-item:not([data-active]) .s6-nudge { opacity: 0.8; }
+
+.s6-label {
+  z-index: 4;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.s6-label > span { transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 0.7, 0.2, 1); }
+.s6-label-name { font-family: "Playfair Display", serif; font-weight: 600; font-size: 1.05rem; color: #49301F; }
+.s6-label-price { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 0.8rem; color: #7A6045; }
+/* wide screens: the label appears with its kulfi */
+.s6[data-mode="fan"] .s6-label > span { opacity: 0; transform: translateY(-6px); }
+.s6[data-mode="fan"][data-settled] .s6-item[data-active] .s6-label > span { opacity: 1; transform: none; }
+
+.s6-foot { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; margin-top: 1vh; }
+.s6-line { text-align: center; font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(1.05rem, 1.3vw, 1.3rem); color: #6E5640; }
+.s6-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  background: #50341F;
+  color: #FFF6E6;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.s6-cta svg { transition: transform 0.3s ease; }
+.s6-cta:hover { background: #3E2716; }
+.s6-cta:hover svg { transform: translateX(3px); }
+.s6-cta:focus-visible { outline: 2px solid #50341F; outline-offset: 4px; }
+
+/* phones and portrait tablets: two rows of three, no pin.
+   Keep in sync with ROWS in components/signature/SignatureSix.tsx */
+@media (max-width: 1023px), (orientation: portrait) and (max-width: 1100px) {
+  .s6-stage { height: auto; min-height: 0; padding: 4.5rem 1.25rem 4rem; }
+  .s6-fan {
+    flex: none;
+    width: min(100%, 640px);
+    --kh: min(60vw, 30svh, 330px);
+    height: calc(var(--kh) * 3);
+    margin-top: 2.2rem;
+  }
+  .s6-foot { margin-top: 1.4rem; }
+  .s6-label { flex-direction: column; align-items: center; gap: 0.1rem; }
+  .s6-label-name { font-size: 0.98rem; line-height: 1.15; }
+}
+@media (max-width: 419px) {
+  .s6-title { font-size: min(2.5rem, 9.8vw); }
+  .s6-eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; }
+  .s6-label-name { font-size: 0.86rem; }
+  .s6-label-price { font-size: 0.74rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s6-lift, .s6-nudge, .s6-label > span, .s6-cta, .s6-cta svg { transition: none; }
+}

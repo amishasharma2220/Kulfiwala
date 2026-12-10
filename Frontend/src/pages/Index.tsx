@@ -7,6 +7,7 @@ import Testimonials from "@/components/Testimonials";
 import HeroSection from "@/components/HeroSection";
 import KulfiStory from "@/components/KulfiStory";
 import FlavourSlider from "@/components/flavours/FlavourSlider";
+import SignatureSix from "@/components/signature/SignatureSix";
 
 const Index = () => {
   const badged = products.filter((p) => p.badge);
@@ -21,6 +22,9 @@ const Index = () => {
 
       {/* Find your flavour — horizontal flavour scenes */}
       <FlavourSlider />
+
+      {/* The Signature Six — the collection opens into a fan */}
+      <SignatureSix />
 
       {/* Features */}
       <section className="py-16 bg-card">
