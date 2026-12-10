@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Truck, Award, Clock, Heart, Leaf, Star } from "lucide-react";
 import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
-import HowItsMade from "@/components/HowItsMade";
+import ArtOfKulfiMaking from "@/components/craft/ArtOfKulfiMaking";
 import Testimonials from "@/components/Testimonials";
 import HeroSection from "@/components/HeroSection";
 import KulfiStory from "@/components/KulfiStory";
@@ -48,8 +48,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* How It's Made */}
-      <HowItsMade />
+      {/* The Art of Kulfi Making — four chapters, pinned on wide screens */}
+      <ArtOfKulfiMaking />
 
       {/* Featured Products */}
       <section id="bestsellers" className="py-16 scroll-mt-16">
