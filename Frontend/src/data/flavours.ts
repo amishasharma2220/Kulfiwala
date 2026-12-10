@@ -34,9 +34,10 @@ export interface FlavourIngredient {
    *  gently into place (buds); default is a straight parallax glide */
   enter?: "flutter" | "spin";
   /** idle personality once settled: "sway" rocks gently (leaves, petals, strands),
-   *  "spin" turns slowly and continuously, "tumble" rolls like heavier fruit;
-   *  default is a soft bob */
-  idle?: "sway" | "spin" | "tumble";
+   *  "spin" turns slowly and continuously, "tumble" rolls like heavier fruit,
+   *  "heavy" is a slow weighty half-turn (chocolate chunks), "flow" is a long
+   *  lazy drift for ribbons of melted chocolate; default is a soft bob */
+  idle?: "sway" | "spin" | "tumble" | "heavy" | "flow";
 }
 
 export interface FlavourVideo {
@@ -69,6 +70,11 @@ export interface Flavour {
     ink: string;
     /** oversized title colour, if it should differ from ink (large text, 3:1) */
     title?: string;
+    /** text on ink-filled controls (cart button, hovered arrows); default cream */
+    onInk?: string;
+    /** light type on a dark stage: the title lightens (screen) instead of
+     *  darkening (multiply) whatever passes behind it */
+    dark?: boolean;
   };
   /** cx/cy/w: fractions of the 16:9 scene frame; rot: fine alignment in degrees */
   kulfi: { src: string; width: number; height: number; alt: string; cx: number; cy: number; w: number; rot?: number };
@@ -84,6 +90,7 @@ const malai = (n: string) => `/flavours/malai/ingredients/${n}.webp`;
 const mango = (n: string) => `/flavours/mango/ingredients/${n}.webp`;
 const rose = (n: string) => `/flavours/rose/ingredients/${n}.webp`;
 const paan = (n: string) => `/flavours/paan/ingredients/${n}.webp`;
+const choc = (n: string) => `/flavours/chocolate/ingredients/${n}.webp`;
 
 export const flavours: Flavour[] = [
   {
@@ -288,5 +295,52 @@ export const flavours: Flavour[] = [
       srcSmall: "/flavours/paan/paan-motion-960.mp4",
       poster: "/flavours/paan/paan-scene.webp",
     },
+  },
+  {
+    key: "chocolate",
+    label: "Chocolate",
+    productId: "5",
+    title: ["Chocolate", "Kulfi"],
+    headline: "Pure chocolate indulgence.",
+    // bg = the video's own colour where its soft edge fades out (sampled from
+    // the r 0.72 to 0.95 ring of every frame); champagne type on the dark stage
+    theme: { bg: "#331A0D", highlight: "#75432D", ink: "#F1D5B5", title: "#E9C6A2", onInk: "#2D160F", dark: true },
+    kulfi: {
+      src: "/flavours/chocolate/chocolate-kulfi.webp",
+      width: 450,
+      height: 986,
+      alt: "Chocolate kulfi on a wooden stick",
+      // the source clip turns the kulfi 1.5 degrees over 8 s; the encode
+      // counter-rotates every frame so it holds still (max 0.4 px drift)
+      cx: 0.4982,
+      cy: 0.5136,
+      w: 0.2134,
+      rot: -0.154,
+    },
+    ingredients: [
+      { src: choc("ribbon-a"), x: 31, y: 66, w: 30, rot: -10, layer: "back", phone: true, idle: "flow" },
+      { src: choc("ribbon-b"), x: 71, y: 34, w: 17, rot: 24, layer: "back", idle: "flow" },
+      { src: choc("ribbon-c"), x: 70, y: 76, w: 22, rot: -6, layer: "back", idle: "flow" },
+      { src: choc("chunk-a"), x: 24, y: 28, w: 11, rot: -12, layer: "mid", phone: true, idle: "heavy" },
+      { src: choc("chunk-b"), x: 79, y: 62, w: 13, rot: 18, layer: "front", idle: "heavy" },
+      { src: choc("chunk-c"), x: 63, y: 15, w: 7.5, rot: 30, layer: "back", idle: "heavy" },
+      { src: choc("chunk-d"), x: 17, y: 71, w: 10, rot: -25, layer: "front", idle: "heavy" },
+      { src: choc("curl-a"), x: 74, y: 24, w: 11, rot: -15, layer: "mid", phone: true, idle: "tumble" },
+      { src: choc("curl-b"), x: 35, y: 84, w: 10, rot: 12, layer: "mid", idle: "tumble" },
+      { src: choc("curl-c"), x: 30, y: 45, w: 8, rot: 20, layer: "mid", idle: "tumble" },
+      { src: choc("bean-a"), x: 66, y: 52, w: 5, rot: 35, layer: "mid", phone: true, idle: "sway" },
+      { src: choc("bean-b"), x: 38, y: 16, w: 4.2, rot: -40, layer: "back", idle: "sway" },
+      { src: choc("bean-c"), x: 85, y: 44, w: 5.5, rot: 10, layer: "front", idle: "sway" },
+      { src: choc("drop-a"), x: 59, y: 70, w: 2.6, rot: 0, layer: "mid", phone: true },
+      { src: choc("drop-b"), x: 44, y: 30, w: 1.6, rot: 0, layer: "back" },
+      { src: choc("drop-c"), x: 81, y: 15, w: 2.4, rot: 0, layer: "mid" },
+      { src: choc("drop-d"), x: 22, y: 56, w: 2.2, rot: 0, layer: "back" },
+    ],
+    video: {
+      src: "/flavours/chocolate/chocolate-motion.mp4",
+      srcSmall: "/flavours/chocolate/chocolate-motion-960.mp4",
+      poster: "/flavours/chocolate/chocolate-scene.webp",
+    },
+    gentle: true,
   },
 ];

@@ -29,6 +29,8 @@ const SPEED: Record<FlavourLayer, number> = { back: 0.5, mid: 0.9, front: 1.3 };
 const WAVE_W = 120; // px, the wavy leading edge of the incoming background
 
 const productFor = (f: Flavour) => products.find((p) => p.id === f.productId);
+/** text on ink-filled controls (the cart button, hovered arrows) */
+const onInk = (f: Flavour) => f.theme.onInk ?? "#fff8ec";
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -144,7 +146,22 @@ const FlavourSlider = () => {
           floats.push(gsap.to(el, { y: `+=${sign * amp}`, rotation: sign * 11 * soft, duration: (3.4 + (k % 4) * 0.5) / soft, ...yoyo }));
         } else if (idle === "tumble") {
           // heavier fruit pieces turning over as they hang
-          floats.push(gsap.to(el, { y: `+=${sign * amp * 1.2}`, rotation: sign * 24, duration: 2.4 + (k % 4) * 0.4, ...yoyo }));
+          floats.push(gsap.to(el, { y: `+=${sign * amp * 1.2}`, rotation: sign * 24, duration: (2.4 + (k % 4) * 0.4) / soft, ...yoyo }));
+        } else if (idle === "heavy") {
+          // dense pieces (chocolate chunks): a slow, weighty half-turn with little lift
+          floats.push(gsap.to(el, { y: `+=${sign * amp * 0.7}`, rotation: sign * 16 * soft, duration: (5.4 + (k % 3) * 0.8) / soft, ...yoyo }));
+        } else if (idle === "flow") {
+          // ribbons of melted chocolate: a long, lazy drift that bends a little as it goes
+          floats.push(
+            gsap.to(el, {
+              x: `+=${sign * amp * 1.4}`,
+              y: `+=${-sign * amp * 0.5}`,
+              rotation: sign * 4,
+              skewX: sign * 3,
+              duration: (6 + (k % 3)) / soft,
+              ...yoyo,
+            }),
+          );
         } else {
           floats.push(
             gsap.to(el, {
@@ -160,7 +177,7 @@ const FlavourSlider = () => {
     const stopFloats = (i: number) => {
       floats.forEach((t) => t.kill());
       floats = [];
-      gsap.set(pick(i).floats, { y: 0, rotation: 0 });
+      gsap.set(pick(i).floats, { x: 0, y: 0, rotation: 0, skewX: 0 });
     };
 
     // ---------- motion video: revealed after the slide has settled
@@ -234,6 +251,7 @@ const FlavourSlider = () => {
       gsap.set([p.video, p.poster].filter(Boolean), { autoAlpha: 0 });
     });
     stage.style.setProperty("--ink", flavours[0].theme.ink);
+    stage.style.setProperty("--on-ink", onInk(flavours[0]));
 
     // ---------- the transition
     const go = (to: number, dir: 1 | -1) => {
@@ -266,6 +284,7 @@ const FlavourSlider = () => {
 
       if (reduced) {
         stage.style.setProperty("--ink", flavours[to].theme.ink);
+        stage.style.setProperty("--on-ink", onInk(flavours[to]));
         done();
         return;
       }
@@ -284,7 +303,7 @@ const FlavourSlider = () => {
         out.type.style.clipPath = dir > 0 ? `inset(0 ${W - edge}px 0 0)` : `inset(0 0 0 ${edge}px)`;
       };
       tl.fromTo(inn.bg, { x: dir * (W + WAVE_W) }, { x: 0, duration: 1.1, ease: "power3.inOut", onStart: maskTitles, onUpdate: maskTitles }, 0)
-        .to(stage, { "--ink": flavours[to].theme.ink, duration: 0.7, ease: "none" }, 0.25);
+        .to(stage, { "--ink": flavours[to].theme.ink, "--on-ink": onInk(flavours[to]), duration: 0.7, ease: "none" }, 0.25);
 
       // outgoing scene: kulfi, then each word, then ingredients by depth
       tl.to(out.kulfi, { x: -dir * W * 0.85, rotation: -dir * 16, duration: 0.95, ease: "power3.inOut" }, 0)
@@ -382,8 +401,11 @@ const FlavourSlider = () => {
         const size = Math.min((room / widest) * 100, phone ? H * (single ? 0.12 : 0.085) : H * (single ? 0.3 : 0.24));
         fits.push({ type, size, words, joined });
       });
-      // keep one hierarchy across flavours: short names may not tower over long ones
-      const smallest = Math.min(...fits.map((f) => f.size));
+      // keep one hierarchy across flavours: short names may not tower over long ones.
+      // One exceptionally long name (CHOCOLATE) is fitted on its own instead of
+      // shrinking every other title to match it.
+      const sizes = fits.map((f) => f.size).sort((a, b) => a - b);
+      const smallest = sizes.length > 2 && sizes[0] < sizes[1] * 0.85 ? sizes[1] : sizes[0];
       fits.forEach(({ type, size, words, joined }) => {
         const fs = Math.max(Math.min(size, smallest * 1.15), 28);
         // a rejoined title is centred as a whole, not on the seam between its parts
@@ -495,7 +517,7 @@ const FlavourSlider = () => {
               aria-label={`${i + 1} of ${flavours.length}: ${p?.name ?? f.label}`}
               aria-hidden={i !== active}
               {...(i !== active ? { inert: "" } : {})}
-              style={{ ["--ink" as string]: f.theme.ink }}
+              style={{ ["--ink" as string]: f.theme.ink, ["--on-ink" as string]: onInk(f) }}
             >
               {f.video && (
                 <div className="fs-frame fs-frame--media" style={frame} aria-hidden="true">
@@ -504,7 +526,7 @@ const FlavourSlider = () => {
                 </div>
               )}
 
-              <div className={`fs-type ${f.joinTitleOnPhone ? "fs-type--join" : ""}`} aria-hidden="true" style={{ ["--title" as string]: f.theme.title ?? f.theme.ink }}>
+              <div className={`fs-type ${f.joinTitleOnPhone ? "fs-type--join" : ""} ${f.theme.dark ? "fs-type--light" : ""}`} aria-hidden="true" style={{ ["--title" as string]: f.theme.title ?? f.theme.ink }}>
                 {f.title[1] ? (
                   <>
                     <span className="fs-word fs-word--l">

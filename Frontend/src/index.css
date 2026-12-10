@@ -411,6 +411,8 @@
   color: var(--title, var(--ink));
   mix-blend-mode: multiply;
 }
+/* light type on a dark stage (Chocolate): lighten what passes behind instead */
+.fs-type--light .fs-word { mix-blend-mode: screen; }
 .fs-word--l { right: calc(50% + var(--kh) * 0.2325 + 3vw); }
 .fs-word--r { left: calc(50% + var(--kh) * 0.2325 + 3vw); }
 /* single-word title: whole, centred behind the kulfi */
@@ -440,7 +442,7 @@
   border-radius: 9999px;
   padding: 0.8rem 1.5rem;
   background: var(--ink);
-  color: #fff8ec;
+  color: var(--on-ink, #fff8ec);
   font-family: "Nunito", sans-serif;
   font-weight: 800;
 }
@@ -477,7 +479,7 @@
   border: 1.5px solid currentColor;
   transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
-.fs-arrow:hover { background: var(--ink); color: #fff8ec; }
+.fs-arrow:hover { background: var(--ink); color: var(--on-ink, #fff8ec); }
 .fs-arrow:active { transform: scale(0.94); }
 .fs-dot:focus-visible, .fs-arrow:focus-visible, .fs-add:focus-visible, .fs-explore:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
