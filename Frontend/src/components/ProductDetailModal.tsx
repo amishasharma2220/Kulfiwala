@@ -35,11 +35,14 @@ const ProductDetailModal = ({ product, open, onOpenChange }: ProductDetailModalP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-3xl">
         <div className="grid md:grid-cols-2">
-          <div className="relative aspect-square md:aspect-auto md:h-full">
+          {/* product photos are square: keep the whole plate and both sticks in view */}
+          <div className="relative aspect-square md:self-center md:m-6 md:mr-0">
             <img
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover md:rounded-l-2xl"
+              width={1024}
+              height={1024}
+              className="w-full h-full object-cover md:rounded-xl"
             />
             {product.badge && (
               <span className="absolute top-4 left-4 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">

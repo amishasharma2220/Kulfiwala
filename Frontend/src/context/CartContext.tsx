@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { products } from "@/data/products";
 
 export interface CartItem {
   id?: string;
@@ -29,7 +30,13 @@ const loadStoredCart = (): CartItem[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    // A saved cart remembers each item's photo URL; refresh it from the catalogue
+    // so carts saved before a product photo changed don't show a missing image.
+    return parsed.map((item: CartItem) => {
+      const current = products.find((p) => p.id === item.id);
+      return current ? { ...item, image: current.image } : item;
+    });
   } catch {
     return [];
   }
