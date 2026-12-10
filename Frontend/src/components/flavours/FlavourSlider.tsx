@@ -23,6 +23,8 @@ import { useCart } from "@/context/CartContext";
  * never captured.
  */
 
+/** stacked (phone-style) layout: phones and portrait tablets; mirrors index.css */
+const STACKED = "(max-width: 767px), (orientation: portrait) and (max-width: 1100px)";
 const SPEED: Record<FlavourLayer, number> = { back: 0.5, mid: 0.9, front: 1.3 };
 const WAVE_W = 120; // px, the wavy leading edge of the incoming background
 
@@ -129,16 +131,30 @@ const FlavourSlider = () => {
         const isKulfi = el.parentElement === p.kulfi;
         if (isKulfi && hasVideo) return; // must stay locked to the kulfi inside the video
         const amp = (isKulfi ? 10 : 6 + (k % 4) * 3) * soft;
-        floats.push(
-          gsap.to(el, {
-            y: `+=${k % 2 ? amp : -amp}`,
-            rotation: (isKulfi ? 1.2 : k % 2 ? 6 : -6) * soft,
-            duration: (isKulfi ? 3.6 : 2.6 + (k % 5) * 0.45) / soft,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          }),
-        );
+        const sign = k % 2 ? 1 : -1;
+        const idle = isKulfi ? undefined : el.parentElement?.dataset.idle;
+        const yoyo = { ease: "sine.inOut", yoyo: true, repeat: -1 };
+        // each ingredient's idle personality (data/flavours.ts → idle)
+        if (idle === "spin") {
+          // slow, continuous turn (tutti-frutti, pistachios, rosebuds) plus a gentle bob
+          floats.push(gsap.to(el, { rotation: sign * 360, duration: (24 + (k % 4) * 5) / soft, ease: "none", repeat: -1 }));
+          floats.push(gsap.to(el, { y: `+=${sign * amp * 0.6}`, duration: (3.2 + (k % 3) * 0.5) / soft, ...yoyo }));
+        } else if (idle === "sway") {
+          // a leaf or petal rocking on the air
+          floats.push(gsap.to(el, { y: `+=${sign * amp}`, rotation: sign * 11 * soft, duration: (3.4 + (k % 4) * 0.5) / soft, ...yoyo }));
+        } else if (idle === "tumble") {
+          // heavier fruit pieces turning over as they hang
+          floats.push(gsap.to(el, { y: `+=${sign * amp * 1.2}`, rotation: sign * 24, duration: 2.4 + (k % 4) * 0.4, ...yoyo }));
+        } else {
+          floats.push(
+            gsap.to(el, {
+              y: `+=${sign * -amp}`,
+              rotation: (isKulfi ? 1.2 : sign * -6) * soft,
+              duration: (isKulfi ? 3.6 : 2.6 + (k % 5) * 0.45) / soft,
+              ...yoyo,
+            }),
+          );
+        }
       });
     };
     const stopFloats = (i: number) => {
@@ -152,7 +168,16 @@ const FlavourSlider = () => {
       const p = pick(i);
       reveal.push(gsap.to(layer, { autoAlpha: 1, duration: 0.9, ease: "power1.inOut" }));
       // the video carries its own cardamom and milk, so the cut-outs step back
-      reveal.push(gsap.to(p.pieces, { autoAlpha: 0, duration: 0.6, stagger: 0.03, ease: "power1.out" }));
+      reveal.push(
+        gsap.to(p.pieces, {
+          autoAlpha: 0,
+          duration: 0.6,
+          stagger: 0.03,
+          ease: "power1.out",
+          // hidden pieces need no idle motion while the video plays
+          onComplete: () => gsap.killTweensOf(p.pieces.map((el) => el.querySelector(".fs-float"))),
+        }),
+      );
     };
     const revealVideo = (i: number) => {
       const f = flavours[i];
@@ -342,7 +367,8 @@ const FlavourSlider = () => {
     const fit = () => {
       const W = stage.clientWidth;
       const H = stage.clientHeight;
-      const phone = W < 768;
+      const phone = window.matchMedia(STACKED).matches;
+      const fits: { type: HTMLElement; size: number; words: HTMLElement[]; joined: boolean }[] = [];
       stage.querySelectorAll<HTMLElement>(".fs-slide").forEach((s) => {
         const words = Array.from(s.querySelectorAll<HTMLElement>(".fs-word-inner"));
         const kulfi = s.querySelector<HTMLElement>(".fs-kulfi");
@@ -354,10 +380,16 @@ const FlavourSlider = () => {
         const single = words.length === 1 || joined;
         const room = phone || single ? W * 0.9 : W / 2 - kulfi.offsetWidth / 2 - W * 0.06;
         const size = Math.min((room / widest) * 100, phone ? H * (single ? 0.12 : 0.085) : H * (single ? 0.3 : 0.24));
-        const fs = Math.max(size, 28);
-        type.style.setProperty("--fs", `${fs.toFixed(1)}px`);
+        fits.push({ type, size, words, joined });
+      });
+      // keep one hierarchy across flavours: short names may not tower over long ones
+      const smallest = Math.min(...fits.map((f) => f.size));
+      fits.forEach(({ type, size, words, joined }) => {
+        const fs = Math.max(Math.min(size, smallest * 1.15), 28);
         // a rejoined title is centred as a whole, not on the seam between its parts
+        // (word widths are still at the 100px measuring size here)
         const shift = joined && words.length === 2 ? ((words[0].offsetWidth - words[1].offsetWidth) / 2) * (fs / 100) : 0;
+        type.style.setProperty("--fs", `${fs.toFixed(1)}px`);
         type.style.setProperty("--join-shift", `${shift.toFixed(1)}px`);
       });
     };
@@ -514,6 +546,7 @@ const FlavourSlider = () => {
                   className={`fs-piece fs-piece--${g.layer} ${g.phone ? "" : "fs-piece--wide"}`}
                   data-layer={g.layer}
                   data-enter={g.enter}
+                  data-idle={g.idle}
                   style={{ left: `${g.x}%`, top: `${g.y}%`, width: `${g.w}vmin` }}
                 >
                   <div className="fs-float">

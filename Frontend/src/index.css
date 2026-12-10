@@ -485,7 +485,9 @@
 .fs-edge--top { top: -1px; }
 .fs-edge--bottom { bottom: -1px; }
 
-@media (max-width: 767px) {
+/* stacked layout: phones, and portrait tablets (title above, kulfi centred, copy below).
+   Keep in sync with STACKED in components/flavours/FlavourSlider.tsx */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1100px) {
   .fs-stage { --kh: 37svh; --cy: 52%; min-height: 640px; }
   .fs-heading { font-size: 1.15rem; top: calc(64px + 1.25rem); }
   .fs-word { left: 50% !important; right: auto !important; transform: translateX(-50%); top: auto; }
@@ -514,4 +516,29 @@
 }
 @media (max-width: 767px) and (max-height: 780px) {
   .fs-stage { --kh: 33svh; --cy: 50%; }
+}
+
+/* portrait tablets use the stacked layout with a larger kulfi */
+@media (min-width: 768px) and (orientation: portrait) and (max-width: 1100px) {
+  .fs-stage { --kh: 44svh; --cy: 52%; }
+  .fs-heading { font-size: 1.5rem; }
+  .fs-copy { bottom: 6.5rem; max-width: 34rem; }
+}
+/* below laptop width five named flavours no longer fit beside the copy:
+   the flavour list becomes short bars, the counter names the position */
+@media (max-width: 1279px) {
+  .fs-dot-num, .fs-dot-name { display: none; }
+  .fs-dots { gap: 0.4rem; }
+  .fs-dot { width: 1.6rem; height: 1.25rem; padding: 0; border-bottom-width: 3px; border-bottom-color: currentColor; opacity: 0.3; }
+  .fs-dot[aria-current="true"] { opacity: 1; width: 2.4rem; }
+  .fs-controls { gap: 1rem; }
+}
+.fs-count { white-space: nowrap; }
+@media (max-width: 767px) {
+  .fs-dot { width: 1.1rem; }
+  .fs-dot[aria-current="true"] { width: 1.8rem; }
+}
+/* very short phones (e.g. 375×667): a slightly smaller kulfi keeps the stick clear of the copy */
+@media (max-width: 767px) and (max-height: 700px) {
+  .fs-stage { --kh: 29svh; --cy: 49%; }
 }
