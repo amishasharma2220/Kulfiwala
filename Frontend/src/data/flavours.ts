@@ -30,6 +30,9 @@ export interface FlavourIngredient {
   layer: FlavourLayer;
   /** also shown on phones (phones get a lighter composition) */
   phone?: boolean;
+  /** entrance style: "flutter" drifts down with a sway (petals), "spin" turns
+   *  gently into place (buds); default is a straight parallax glide */
+  enter?: "flutter" | "spin";
 }
 
 export interface FlavourVideo {
@@ -68,11 +71,14 @@ export interface Flavour {
   ingredients: FlavourIngredient[];
   /** optional motion layer, revealed once the slide has settled */
   video?: FlavourVideo;
+  /** softer, slower ingredient entrances and idle drift (e.g. floral scenes) */
+  gentle?: boolean;
 }
 
 const story = (n: string) => `/story/ingredients/${n}.webp`;
 const malai = (n: string) => `/flavours/malai/ingredients/${n}.webp`;
 const mango = (n: string) => `/flavours/mango/ingredients/${n}.webp`;
+const rose = (n: string) => `/flavours/rose/ingredients/${n}.webp`;
 
 export const flavours: Flavour[] = [
   {
@@ -188,6 +194,52 @@ export const flavours: Flavour[] = [
       src: "/flavours/mango/mango-motion.mp4",
       srcSmall: "/flavours/mango/mango-motion-960.mp4",
       poster: "/flavours/mango/mango-scene.webp",
+    },
+  },
+  {
+    key: "rose",
+    label: "Rose",
+    productId: "3",
+    title: ["Ro", "se"],
+    joinTitleOnPhone: true,
+    headline: "A bloom of indulgence.",
+    // background matched to rose-motion.mp4's own dusty-rose backdrop; deeper
+    // ink keeps the copy above 4.5:1 on it, the big title keeps #852D4F
+    theme: { bg: "#D49E8D", highlight: "#EBC3B8", ink: "#5C1A33", title: "#852D4F" },
+    gentle: true,
+    kulfi: {
+      src: "/flavours/rose/rose-kulfi.webp",
+      width: 459,
+      height: 988,
+      alt: "Rose kulfi on a wooden stick",
+      // the video's kulfi is stationary (max 0.11 px drift over all 192 frames)
+      cx: 0.5009,
+      cy: 0.5149,
+      w: 0.2212,
+      rot: 0.05,
+    },
+    ingredients: [
+      { src: rose("petal-a"), x: 28, y: 24, w: 9, rot: -18, layer: "mid", phone: true, enter: "flutter" },
+      { src: rose("petal-b"), x: 78, y: 60, w: 12, rot: 24, layer: "front", enter: "flutter" },
+      { src: rose("petal-c"), x: 64, y: 13, w: 6, rot: 40, layer: "back", enter: "flutter" },
+      { src: rose("petal-d"), x: 72, y: 34, w: 8, rot: -30, layer: "mid", phone: true, enter: "flutter" },
+      { src: rose("petal-e"), x: 37, y: 79, w: 7, rot: 15, layer: "back", enter: "flutter" },
+      { src: rose("petal-f"), x: 21, y: 44, w: 10, rot: -40, layer: "front", enter: "flutter" },
+      { src: rose("bud-a"), x: 33, y: 53, w: 6, rot: -20, layer: "mid", phone: true, enter: "spin" },
+      { src: rose("bud-b"), x: 42, y: 12, w: 4.5, rot: 15, layer: "back", enter: "spin" },
+      { src: rose("bud-c"), x: 66, y: 72, w: 6, rot: 25, layer: "mid", phone: true, enter: "spin" },
+      { src: rose("splash-a"), x: 60, y: 77, w: 14, rot: -6, layer: "back" },
+      { src: rose("splash-b"), x: 38, y: 65, w: 13, rot: 8, layer: "mid" },
+      { src: rose("drop-a"), x: 75, y: 48, w: 2.6, rot: 0, layer: "mid", phone: true },
+      { src: rose("drop-b"), x: 57, y: 9, w: 2.4, rot: 0, layer: "back" },
+      { src: rose("drop-c"), x: 26, y: 64, w: 2.2, rot: 0, layer: "mid" },
+      // the fourth drop on the sheet carried a generator mark, so a clean one is reused
+      { src: rose("drop-b"), x: 47, y: 88, w: 2.8, rot: 12, layer: "back" },
+    ],
+    video: {
+      src: "/flavours/rose/rose-motion.mp4",
+      srcSmall: "/flavours/rose/rose-motion-960.mp4",
+      poster: "/flavours/rose/rose-scene.webp",
     },
   },
 ];

@@ -124,15 +124,16 @@ const FlavourSlider = () => {
       if (reduced) return;
       const p = pick(i);
       const hasVideo = !!flavours[i].video;
+      const soft = flavours[i].gentle ? 0.7 : 1; // gentle scenes drift less, and slower
       p.floats.forEach((el, k) => {
         const isKulfi = el.parentElement === p.kulfi;
         if (isKulfi && hasVideo) return; // must stay locked to the kulfi inside the video
-        const amp = isKulfi ? 10 : 6 + (k % 4) * 3;
+        const amp = (isKulfi ? 10 : 6 + (k % 4) * 3) * soft;
         floats.push(
           gsap.to(el, {
             y: `+=${k % 2 ? amp : -amp}`,
-            rotation: isKulfi ? 1.2 : k % 2 ? 6 : -6,
-            duration: isKulfi ? 3.6 : 2.6 + (k % 5) * 0.45,
+            rotation: (isKulfi ? 1.2 : k % 2 ? 6 : -6) * soft,
+            duration: (isKulfi ? 3.6 : 2.6 + (k % 5) * 0.45) / soft,
             ease: "sine.inOut",
             yoyo: true,
             repeat: -1,
@@ -278,11 +279,27 @@ const FlavourSlider = () => {
       (dir > 0 ? words : [...words].reverse()).forEach((w, k) =>
         tl.fromTo(w, { x: dir * W * (0.5 + k * 0.12) }, { x: 0, duration: 0.95, ease: "expo.out" }, 0.16 + k * 0.08),
       );
+      const gentle = !!flavours[to].gentle;
+      const H = stage.clientHeight;
       inn.pieces.forEach((el, k) => {
         const layer = el.dataset.layer as FlavourLayer;
         const s = SPEED[layer];
-        const at = { front: 0.24, mid: 0.3, back: 0.36 }[layer] + Math.min(k * 0.015, 0.14);
-        tl.fromTo(el, { x: dir * W * s, rotation: dir * 40, autoAlpha: 1 }, { x: 0, rotation: 0, duration: 0.85, ease: "power3.out" }, at);
+        const at = { front: 0.24, mid: 0.3, back: 0.36 }[layer] + Math.min(k * 0.015, gentle ? 0.1 : 0.14);
+        const dur = gentle ? 0.95 : 0.85;
+        const ease = gentle ? "power2.out" : "power3.out";
+        const enter = el.dataset.enter;
+        if (enter === "flutter") {
+          // petals drift in on a soft sway instead of gliding flat
+          const sway = H * (0.03 + (k % 3) * 0.012);
+          tl.fromTo(el, { x: dir * W * s, autoAlpha: 1 }, { x: 0, duration: dur, ease }, at)
+            .fromTo(el, { y: -sway }, { keyframes: { y: [sway * 0.5, -sway * 0.2, 0] }, duration: dur, ease: "sine.inOut" }, at)
+            .fromTo(el, { rotation: dir * 28 }, { keyframes: { rotation: [-dir * 10, dir * 4, 0] }, duration: dur, ease: "sine.inOut" }, at);
+        } else if (enter === "spin") {
+          // buds turn gently into place
+          tl.fromTo(el, { x: dir * W * s, rotation: dir * 70, autoAlpha: 1 }, { x: 0, rotation: 0, duration: dur, ease: "power2.out" }, at);
+        } else {
+          tl.fromTo(el, { x: dir * W * s, rotation: dir * (gentle ? 22 : 40), autoAlpha: 1 }, { x: 0, rotation: 0, duration: dur, ease }, at);
+        }
       });
     };
     ctl.current = { go };
@@ -490,12 +507,13 @@ const FlavourSlider = () => {
                 </div>
               </div>
 
-              {f.ingredients.map((g) => (
+              {f.ingredients.map((g, gi) => (
                 <div
-                  key={g.src}
+                  key={`${g.src}-${gi}`}
                   aria-hidden="true"
                   className={`fs-piece fs-piece--${g.layer} ${g.phone ? "" : "fs-piece--wide"}`}
                   data-layer={g.layer}
+                  data-enter={g.enter}
                   style={{ left: `${g.x}%`, top: `${g.y}%`, width: `${g.w}vmin` }}
                 >
                   <div className="fs-float">
