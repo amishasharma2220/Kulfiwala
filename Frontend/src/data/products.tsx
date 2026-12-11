@@ -1,6 +1,6 @@
 import kulfiPistachio from "@/assets/kulfi-pistachio.webp";
 import kulfiKesar from "@/assets/kulfi-kesar.webp";
-import kulfiRose from "@/assets/kulfi-rose.jpg";
+import kulfiRose from "@/assets/kulfi-rose.webp";
 import kulfiMango from "@/assets/kulfi-mango.webp";
 import kulfiChocolate from "@/assets/kulfi-chocolate.webp";
 import kulfiMalai from "@/assets/kulfi-malai.webp";
