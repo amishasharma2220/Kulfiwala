@@ -1,7 +1,8 @@
 import { useState, useMemo, useRef, useLayoutEffect } from "react";
 import { Search } from "lucide-react";
 import { products } from "@/data/products";
-import ProductCard from "@/components/ProductCard";
+import AtelierProductGrid from "@/components/menu/AtelierProductGrid";
+import FusionProductSpotlight from "@/components/menu/FusionProductSpotlight";
 import CollectionHero from "@/components/menu/CollectionHero";
 import CollectionNav from "@/components/menu/CollectionNav";
 import { collectionFor, productCount } from "@/data/collections";
@@ -70,6 +71,9 @@ const MenuPage = () => {
   const n = filtered.length;
   const total = productCount(active);
   const query = search.trim();
+  // Fusion's single flavour gets its own spotlight; with a search, or if Fusion
+  // ever has more flavours, the normal grid takes over
+  const spotlight = active === "Fusion" && !query && n === 1 && filtered[0].category === "Fusion";
 
   return (
     <div className="ff-page">
@@ -104,14 +108,10 @@ const MenuPage = () => {
           </div>
         </div>
 
-        {n > 0 ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
-            {filtered.map((p) => (
-              <div key={p.id} className="animate-fade-up motion-reduce:animate-none">
-                <ProductCard product={p} />
-              </div>
-            ))}
-          </div>
+        {spotlight ? (
+          <FusionProductSpotlight product={filtered[0]} />
+        ) : n > 0 ? (
+          <AtelierProductGrid products={filtered} />
         ) : (
           <div className="ff-empty">
             <p className="ff-empty-title">No kulfis match “{query}”{active !== "All" ? ` in ${collection.listingTitle.replace(/^The /, "the ")}` : ""}</p>
