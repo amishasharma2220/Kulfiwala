@@ -1,12 +1,20 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useLayoutEffect } from "react";
 import { Search } from "lucide-react";
 import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
+import CollectionHero from "@/components/menu/CollectionHero";
+import CollectionNav from "@/components/menu/CollectionNav";
+import { collectionFor, productCount } from "@/data/collections";
 
+/**
+ * Menu: the Floating Flavours collection hero, the collection navigation and
+ * the product grid. One `active` category drives all three; `search` only
+ * narrows the grid and never changes the collection on show.
+ */
 const MenuPage = () => {
-  const categories = ["All", ...new Set(products.map((p) => p.category))];
   const [active, setActive] = useState("All");
   const [search, setSearch] = useState("");
+  const listingRef = useRef<HTMLElement>(null);
 
   const filtered = useMemo(() => {
     let list = active === "All" ? products : products.filter((p) => p.category === active);
@@ -19,60 +27,110 @@ const MenuPage = () => {
     return list;
   }, [active, search]);
 
+  // a collection change requested from below the hero (sticky navigation): what to restore after it renders
+  const pending = useRef<{ heroH: number; heroOut: boolean; listingAbove: boolean } | null>(null);
+
+  const select = (c: string) => {
+    if (c === active) return;
+    const hero = document.querySelector<HTMLElement>(".ff-hero");
+    const nav = document.querySelector<HTMLElement>(".ff-nav");
+    const frame = document.querySelector<HTMLElement>(".ff-frame");
+    if (hero && listingRef.current) {
+      const heroOut = hero.getBoundingClientRect().bottom < 64 + (nav?.offsetHeight ?? 0);
+      // on phones the hero can change proportions (4:5 for All); off screen, resize it instantly
+      if (heroOut && frame) frame.dataset.instant = "";
+      pending.current = { heroH: hero.offsetHeight, heroOut, listingAbove: listingRef.current.getBoundingClientRect().top < 0 };
+    }
+    setActive(c);
+  };
+
+  useLayoutEffect(() => {
+    const p = pending.current;
+    pending.current = null;
+    if (!p) return;
+    const hero = document.querySelector<HTMLElement>(".ff-hero");
+    const frame = document.querySelector<HTMLElement>(".ff-frame");
+    // keep what the reader is looking at in place if the hero above changed height
+    if (p.heroOut && hero) {
+      const delta = hero.offsetHeight - p.heroH;
+      if (delta) window.scrollBy({ top: delta, behavior: "instant" as ScrollBehavior });
+    }
+    if (frame) requestAnimationFrame(() => delete frame.dataset.instant);
+    // chosen while deep in the grid: bring the start of the new collection into view
+    // rather than leaving the reader below a shorter list
+    const el = listingRef.current;
+    if (p.listingAbove && el) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const navH = (document.querySelector(".ff-nav") as HTMLElement | null)?.offsetHeight ?? 0;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64 - navH - 8, behavior: reduce ? "auto" : "smooth" });
+    }
+  }, [active]);
+
+  const collection = collectionFor(active);
+  const n = filtered.length;
+  const total = productCount(active);
+  const query = search.trim();
+
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-10">
-        <h1 className="font-heading text-4xl font-bold">Our <span className="text-primary">Menu</span></h1>
-        <p className="text-muted-foreground font-body mt-2">Choose from our handcrafted collection of 18+ flavours</p>
-      </div>
+    <div className="ff-page">
+      <CollectionHero category={active} />
+      <CollectionNav category={active} onSelect={select} />
 
-      {/* Search */}
-      <div className="max-w-md mx-auto mb-8">
-        <label htmlFor="menu-search" className="sr-only">Search kulfis</label>
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
-          <input
-            id="menu-search"
-            type="text"
-            placeholder="Search kulfis..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border bg-background font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-          />
+      <section className="ff-listing" ref={listingRef} aria-labelledby="ff-listing-title">
+        <div className="ff-listing-head">
+          <div>
+            <h2 id="ff-listing-title" className="ff-listing-title">
+              {collection.listingTitle}
+            </h2>
+            <p className="ff-listing-count" aria-live="polite">
+              {query ? `${n} of ${total} ${total === 1 ? "flavour" : "flavours"} match “${query}”` : `${total} ${total === 1 ? "flavour" : "flavours"}`}
+            </p>
+          </div>
+
+          <div className="ff-search">
+            <label htmlFor="menu-search" className="sr-only">
+              Search kulfis
+            </label>
+            <Search className="ff-search-icon" aria-hidden="true" />
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="Search kulfis"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="ff-search-input"
+              autoComplete="off"
+            />
+          </div>
         </div>
-      </div>
 
-      {/* Category filters */}
-      <div className="flex flex-wrap justify-center gap-3 mb-10" role="group" aria-label="Filter by category">
-        {categories.map((c) => (
-          <button
-            key={c}
-            onClick={() => setActive(c)}
-            aria-pressed={active === c}
-            className={`px-5 py-2 rounded-full font-body font-semibold text-sm transition-colors ${
-              active === c ? "bg-primary text-primary-foreground shadow-warm" : "bg-muted text-muted-foreground hover:bg-muted/80"
-            }`}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-
-      {/* Product grid */}
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
-          {filtered.map((p) => (
-            <div key={p.id} className="animate-fade-up motion-reduce:animate-none">
-              <ProductCard product={p} />
+        {n > 0 ? (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
+            {filtered.map((p) => (
+              <div key={p.id} className="animate-fade-up motion-reduce:animate-none">
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="ff-empty">
+            <p className="ff-empty-title">No kulfis match “{query}”{active !== "All" ? ` in ${collection.listingTitle.replace(/^The /, "the ")}` : ""}</p>
+            <p className="ff-empty-text">Check the spelling, or look across every flavour.</p>
+            <div className="ff-empty-actions">
+              <button type="button" className="ff-text-btn" onClick={() => setSearch("")}>
+                Clear search
+              </button>
+              {active !== "All" && (
+                <button type="button" className="ff-text-btn" onClick={() => select("All")}>
+                  Search all flavours
+                </button>
+              )}
             </div>
-          ))}
-        </div>
-      ) : (
-        <p className="text-center text-muted-foreground font-body py-12">No kulfis found. Try a different search!</p>
-      )}
+          </div>
+        )}
+      </section>
     </div>
   );
 };
 
 export default MenuPage;
-
