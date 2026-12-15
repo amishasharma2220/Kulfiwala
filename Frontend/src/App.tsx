@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,10 +19,16 @@ import OrdersPage from "./pages/OrdersPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import PaymentPage from "./pages/PaymentPage";
 import NotFound from "./pages/NotFound";
+import { useRoomChromeHidden } from "@/hooks/use-tasting-room";
 
-const App = () => (
-  <TooltipProvider>
-    <CartProvider>
+// the tasting room and its room data load only when a room is opened
+const TastingRoomPage = lazy(() => import("./pages/TastingRoomPage"));
+
+const Shell = () => {
+  // the full-screen tasting room has its own header, so the site header and footer step aside
+  const roomOpen = useRoomChromeHidden();
+  return (
+    <>
       <Toaster />
       <a
         href="#main-content"
@@ -29,7 +36,7 @@ const App = () => (
       >
         Skip to content
       </a>
-      <Navbar />
+      {!roomOpen && <Navbar />}
       <CartDrawer />
       <main id="main-content" className="min-h-screen">
         <Routes>
@@ -45,10 +52,26 @@ const App = () => (
           <Route path="/review" element={<ReviewPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/payment" element={<PaymentPage />} />
+          <Route
+            path="/tasting-room/:flavour"
+            element={
+              <Suspense fallback={null}>
+                <TastingRoomPage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      {!roomOpen && <Footer />}
+    </>
+  );
+};
+
+const App = () => (
+  <TooltipProvider>
+    <CartProvider>
+      <Shell />
     </CartProvider>
   </TooltipProvider>
 );

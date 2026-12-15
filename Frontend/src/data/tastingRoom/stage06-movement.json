@@ -1,0 +1,4843 @@
+{
+ "version": "stage-05-final movement envelopes (provisional until Stage 06 testing)",
+ "method": "Proposed safe movement for Stage 06, per instance, covering all eleven completed rooms. Each envelope sweeps the real alpha outline through translation ± t px, rotation ± r° and scale ± s% together, then checks the swept shape against the kulfi (pieces at z5 and above), the story column margin (x 544), header (y 70), rail (y 834), next-flavour preview (+4 px), suspension shadow (+4 px) and every other piece it does not already overlap. Where the full layer profile collides, it is reduced to 75%, 50%, 25% or 0% and the piece is marked restricted. Values are at the 1440 × 900 design frame and scale with the layout. Static positions are not changed by this section.",
+ "profile": {
+  "distant": {
+   "t": 4,
+   "r": 3,
+   "s": 0.02
+  },
+  "rear": {
+   "t": 8,
+   "r": 4,
+   "s": 0.02
+  },
+  "main": {
+   "t": 12,
+   "r": 6,
+   "s": 0.03
+  },
+  "foreground": {
+   "t": 20,
+   "r": 8,
+   "s": 0.04
+  },
+  "fine": {
+   "t": 24,
+   "r": 12,
+   "s": 0.04
+  }
+ },
+ "approach": "Direction-limited motion for restricted pieces (approved). Static positions are never moved to make room for motion.",
+ "groups": [
+  {
+   "id": "badam-slice-group",
+   "flavour": "badam",
+   "members": [
+    "badam-group-slice-a",
+    "badam-group-slice-b",
+    "badam-group-slice-c",
+    "badam-group-sliver"
+   ],
+   "why": "Overlapping slices read as one hand-placed group",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 0.25,
+   "limitedBy": "badam-group-slice-b"
+  },
+  {
+   "id": "sitaphal-pulp-pair",
+   "flavour": "sitaphal",
+   "members": [
+    "sitaphal-pulp-ml",
+    "sitaphal-pulp-rear-ml"
+   ],
+   "why": "Pulp pieces overlap deliberately",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 1,
+   "limitedBy": "sitaphal-pulp-ml"
+  },
+  {
+   "id": "mango-ribbon-cube",
+   "flavour": "mango",
+   "members": [
+    "mango-ribbon-behind",
+    "mango-cube-mid-tr"
+   ],
+   "why": "Cube sits in front of the juice ribbon",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 0,
+   "limitedBy": "mango-ribbon-behind"
+  },
+  {
+   "id": "butterscotch-ribbon-brittle",
+   "flavour": "butterscotch",
+   "members": [
+    "bs-ribbon-behind",
+    "bs-chunk-fg-r",
+    "bs-chunk-bl"
+   ],
+   "why": "Brittle chunks rest on the caramel ribbon ends and must never visibly detach or slide (approved requirement)",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 1,
+   "limitedBy": "bs-ribbon-behind"
+  },
+  {
+   "id": "chocolate-ribbon-chunk",
+   "flavour": "chocolate",
+   "members": [
+    "chocolate-ribbon-a",
+    "chocolate-chunk-a",
+    "chocolate-dark-chocolate-hero"
+   ],
+   "why": "Chunk-a and the hero block overlap the chocolate ribbon",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 0,
+   "limitedBy": "chocolate-dark-chocolate-hero"
+  },
+  {
+   "id": "anjeer-honey-fig",
+   "flavour": "anjeer",
+   "members": [
+    "anjeer-honey-ribbon-a",
+    "anjeer-fig-hero",
+    "anjeer-fig-fragment-b",
+    "anjeer-honey-drop-d"
+   ],
+   "why": "Honey ribbon passes behind the fig hero and a fragment; a drop is tucked behind the hero",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 0.5,
+   "limitedBy": "anjeer-fig-hero"
+  },
+  {
+   "id": "rose-splash-bud",
+   "flavour": "rose",
+   "members": [
+    "rose-splash-a",
+    "rose-bud-a"
+   ],
+   "why": "Bud sits on the pale splash",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 0.75,
+   "limitedBy": "rose-splash-a"
+  },
+  {
+   "id": "dryfruit-cashew-raisin",
+   "flavour": "dryfruit",
+   "members": [
+    "dryfruit-cashew-whole-b",
+    "dryfruit-raisin-c"
+   ],
+   "why": "Distant raisin tucked behind a whole cashew",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 1,
+   "limitedBy": "dryfruit-cashew-whole-b"
+  },
+  {
+   "id": "malai-splash-pods",
+   "flavour": "malai",
+   "members": [
+    "malai-milk-splash",
+    "malai-elaichi-pod-a",
+    "malai-elaichi-pod-b"
+   ],
+   "why": "Pods sit close to the milk splash; independent motion would make them meet",
+   "rule": "Move as one rigid unit (shared translate, rotate and scale about the group centre). Members may add only micro-motion relative to the group (≤1 px, ≤0.5°).",
+   "groupMotionShare": 0.75,
+   "limitedBy": "malai-milk-splash"
+  }
+ ],
+ "flavours": {
+  "pista": [
+   {
+    "id": "pista-hero-cluster",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 3.0,
+     "rotateDeg": 1.5,
+     "scalePct": 0.8,
+     "envelopeBounds": [
+      990,
+      558,
+      1189,
+      711
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "pista-kernel-open-tr",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      987,
+      154,
+      1137,
+      256
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-kernel-rear-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 4.0,
+     "rotateDeg": 2.0,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      1091,
+      330,
+      1191,
+      389
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "pista-kernel-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      593,
+      216,
+      710,
+      300
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-kernel-fg",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      550,
+      579,
+      784,
+      765
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-fragment-l",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      661,
+      422,
+      731,
+      486
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-fragment-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1131,
+      494,
+      1174,
+      548
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-chip-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      977,
+      88,
+      1008,
+      122
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-chip-l",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      588,
+      407,
+      612,
+      432
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "pista-chip-fg",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1014,
+      766,
+      1079,
+      830
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "kesar": [
+   {
+    "id": "kesar-kesar-09",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 2.0,
+     "rotateDeg": 1.5,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      941,
+      70,
+      980,
+      131
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the header zone (y<70)"
+    ]
+   },
+   {
+    "id": "kesar-kesar-15",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      652,
+      163,
+      712,
+      231
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-kesar-13",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1106,
+      525,
+      1173,
+      549
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-almond-sliver-a",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      747,
+      517,
+      775,
+      556
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-almond-sliver-b",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1005,
+      762,
+      1086,
+      833
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-kesar-11",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 3.0,
+     "rotateDeg": 2.2,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      1078,
+      108,
+      1128,
+      154
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets kesar-saffron-hero"
+    ]
+   },
+   {
+    "id": "kesar-almond-slice-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      657,
+      231,
+      726,
+      333
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-kesar-07",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      625,
+      365,
+      729,
+      484
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-almond-slice-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1008,
+      461,
+      1088,
+      566
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-kesar-02",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1051,
+      358,
+      1116,
+      476
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-almond-slice-c",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1084,
+      620,
+      1168,
+      686
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-saffron-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      960,
+      142,
+      1182,
+      353
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets kesar-kesar-11"
+    ]
+   },
+   {
+    "id": "kesar-almond-hero",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      601,
+      613,
+      792,
+      760
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kesar-kesar-05",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      614,
+      485,
+      672,
+      597
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "malai": [
+   {
+    "id": "malai-milk-splash",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      630,
+      210,
+      950,
+      482
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets malai-elaichi-pod-a"
+    ]
+   },
+   {
+    "id": "malai-elaichi-08",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      801,
+      102,
+      843,
+      143
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-elaichi-seed",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1129,
+      308,
+      1169,
+      340
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-elaichi-10",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      754,
+      552,
+      783,
+      586
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-drop-c",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1113,
+      404,
+      1146,
+      459
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-elaichi-12",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1007,
+      758,
+      1083,
+      833
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-elaichi-pod-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      652,
+      204,
+      729,
+      326
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-elaichi-open-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1011,
+      485,
+      1147,
+      596
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-elaichi-pod-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      689,
+      449,
+      747,
+      546
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets malai-milk-splash"
+    ]
+   },
+   {
+    "id": "malai-elaichi-02",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1085,
+      610,
+      1168,
+      716
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-drop-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      987,
+      401,
+      1049,
+      478
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "malai-malai-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      989,
+      140,
+      1178,
+      330
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets malai-elaichi-seed"
+    ]
+   },
+   {
+    "id": "malai-cardamom-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      590,
+      566,
+      847,
+      775
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "elaichi": [
+   {
+    "id": "elaichi-hero-cluster",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      934,
+      91,
+      1205,
+      300
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-open-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1028,
+      400,
+      1169,
+      510
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-pod-rear-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1103,
+      294,
+      1198,
+      351
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-pod-low-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1021,
+      647,
+      1158,
+      764
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-open-fg",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      573,
+      548,
+      761,
+      793
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-pod-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      606,
+      275,
+      671,
+      389
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-pod-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 2.0,
+     "rotateDeg": 1.5,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      884,
+      70,
+      921,
+      120
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the header zone (y<70)"
+    ]
+   },
+   {
+    "id": "elaichi-seed-l",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      671,
+      483,
+      714,
+      517
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "elaichi-seed-r",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1139,
+      553,
+      1173,
+      581
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "badam": [
+   {
+    "id": "badam-hero-fg",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 5.0,
+     "rotateDeg": 2.0,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      546,
+      564,
+      808,
+      756
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the story column margin (x<544)",
+     "reaches the suspension shadow"
+    ]
+   },
+   {
+    "id": "badam-group-slice-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      984,
+      147,
+      1101,
+      280
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "badam-group-slice-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 3.0,
+     "rotateDeg": 1.5,
+     "scalePct": 0.8,
+     "envelopeBounds": [
+      1063,
+      180,
+      1113,
+      284
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets badam-group-slice-c"
+    ]
+   },
+   {
+    "id": "badam-group-slice-c",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 4.0,
+     "rotateDeg": 2.0,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      1103,
+      257,
+      1162,
+      338
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets badam-group-slice-b"
+    ]
+   },
+   {
+    "id": "badam-group-sliver",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      963,
+      258,
+      1023,
+      309
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "badam-slice-mid-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1069,
+      480,
+      1175,
+      542
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "badam-slice-low-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1072,
+      673,
+      1148,
+      776
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "badam-sliver-far-tl",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      608,
+      155,
+      671,
+      189
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "badam-slice-far-l",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      601,
+      319,
+      637,
+      383
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "badam-crumb-fg",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1007,
+      766,
+      1084,
+      833
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "kesar-pista": [
+   {
+    "id": "kp-pista-cluster",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      950,
+      101,
+      1184,
+      331
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-saffron-fg",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 15.0,
+     "rotateDeg": 6.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      554,
+      572,
+      795,
+      771
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "reaches the suspension shadow"
+    ]
+   },
+   {
+    "id": "kp-thread-l",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      579,
+      234,
+      728,
+      365
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-kernel-open-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1027,
+      439,
+      1163,
+      546
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-thread-rear-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1063,
+      664,
+      1195,
+      717
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-kernel-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      605,
+      425,
+      675,
+      517
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-thread-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      922,
+      75,
+      993,
+      115
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-chip-r",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1146,
+      345,
+      1175,
+      376
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "kp-chip-fg",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1013,
+      763,
+      1077,
+      829
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "rabri": [
+   {
+    "id": "rabri-hero-fg",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 5.0,
+     "rotateDeg": 2.0,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      550,
+      562,
+      792,
+      768
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the story column margin (x<544)",
+     "reaches the suspension shadow"
+    ]
+   },
+   {
+    "id": "rabri-bundle-tr",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      986,
+      140,
+      1145,
+      275
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rabri-strand-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1060,
+      400,
+      1168,
+      537
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rabri-strand-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      617,
+      245,
+      700,
+      363
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rabri-coil-far-r",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1107,
+      662,
+      1182,
+      729
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rabri-strand-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      949,
+      76,
+      1015,
+      116
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "mango": [
+   {
+    "id": "mango-hero-cluster",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      998,
+      614,
+      1187,
+      763
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "reaches the suspension shadow"
+    ]
+   },
+   {
+    "id": "mango-cube-mid-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1053,
+      442,
+      1173,
+      558
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "mango-cube-mid-tr",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1014,
+      298,
+      1108,
+      403
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "mango-cube-far-tr",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1100,
+      162,
+      1159,
+      220
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "mango-slice-fg-tl",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 10.0,
+     "rotateDeg": 4.0,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      563,
+      94,
+      729,
+      292
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "mango-slice-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      574,
+      412,
+      713,
+      470
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets mango-ribbon-behind"
+    ]
+   },
+   {
+    "id": "mango-ribbon-behind",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      688,
+      213,
+      1109,
+      431
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets mango-slice-rear-l"
+    ]
+   },
+   {
+    "id": "mango-drop-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      962,
+      84,
+      1003,
+      125
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "mango-drop-r",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 18.0,
+     "rotateDeg": 9.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1128,
+      580,
+      1190,
+      641
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets mango-hero-cluster"
+    ]
+   }
+  ],
+  "strawberry": [
+   {
+    "id": "strawberry-strawberry-piece-b",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      664,
+      163,
+      700,
+      195
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "strawberry-strawberry-piece-a-2",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 2.0,
+     "rotateDeg": 1.5,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      1087,
+      109,
+      1121,
+      143
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets strawberry-strawberry-hero"
+    ]
+   },
+   {
+    "id": "strawberry-strawberry-piece-a-3",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      655,
+      250,
+      725,
+      323
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "strawberry-strawberry-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      989,
+      138,
+      1181,
+      339
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets strawberry-strawberry-piece-a-2"
+    ]
+   },
+   {
+    "id": "strawberry-strawberry-half-a",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      603,
+      573,
+      792,
+      764
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "strawberry-piece-b-mid-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1085,
+      413,
+      1145,
+      472
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "strawberry-piece-c-low-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1059,
+      580,
+      1104,
+      633
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "strawberry-piece-a-mid-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      618,
+      438,
+      674,
+      499
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "strawberry-piece-c-far-r",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1137,
+      688,
+      1165,
+      715
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "litchi": [
+   {
+    "id": "litchi-hero-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      1017,
+      368,
+      1187,
+      544
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "litchi-half-fg-r",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      994,
+      643,
+      1164,
+      824
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "litchi-whole-l",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      589,
+      477,
+      712,
+      606
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "litchi-half-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      652,
+      627,
+      748,
+      731
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "litchi-fragment-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      604,
+      380,
+      672,
+      432
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "litchi-fragment-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      980,
+      110,
+      1029,
+      150
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "sitaphal": [
+   {
+    "id": "sitaphal-hero-fg-r",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 5.0,
+     "rotateDeg": 2.0,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      997,
+      594,
+      1189,
+      777
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "reaches the suspension shadow"
+    ]
+   },
+   {
+    "id": "sitaphal-pulp-ml",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      588,
+      397,
+      721,
+      542
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "sitaphal-pulp-rear-ml",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      648,
+      482,
+      719,
+      592
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "sitaphal-pulp-mid-r",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1051,
+      379,
+      1177,
+      475
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "sitaphal-pulp-low-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      606,
+      660,
+      686,
+      723
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "sitaphal-pulp-far-r",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1122,
+      539,
+      1181,
+      585
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "coconut": [
+   {
+    "id": "coconut-hero-l",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      544,
+      374,
+      768,
+      555
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the story column margin (x<544)"
+    ]
+   },
+   {
+    "id": "coconut-curl-tr",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      966,
+      153,
+      1156,
+      258
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-shred-fg-tl",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      564,
+      107,
+      743,
+      324
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-shred-rear-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1077,
+      440,
+      1190,
+      498
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-shred-rear-br",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1046,
+      656,
+      1143,
+      741
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-shred-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      930,
+      88,
+      1013,
+      112
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-shred-far-bl",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      610,
+      674,
+      695,
+      730
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-chip-r",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 18.0,
+     "rotateDeg": 9.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1125,
+      582,
+      1186,
+      643
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "coconut-shred-rear-mr",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1073,
+      535,
+      1135,
+      614
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-chip-far-tr",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1139,
+      285,
+      1165,
+      315
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "coconut-chip-far-l",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      703,
+      604,
+      736,
+      630
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "rose": [
+   {
+    "id": "rose-splash-a",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      640,
+      252,
+      1033,
+      471
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets rose-petal-a"
+    ]
+   },
+   {
+    "id": "rose-petal-f",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      660,
+      157,
+      708,
+      197
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rose-drop-c-2",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1111,
+      514,
+      1146,
+      549
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rose-petal-e",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      740,
+      546,
+      779,
+      598
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rose-petal-d",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      1079,
+      114,
+      1119,
+      151
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets rose-rose-petals-hero"
+    ]
+   },
+   {
+    "id": "rose-petal-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      637,
+      240,
+      741,
+      339
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "rose-bud-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      611,
+      393,
+      729,
+      532
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rose-petal-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 3.0,
+     "rotateDeg": 1.5,
+     "scalePct": 0.8,
+     "envelopeBounds": [
+      1013,
+      471,
+      1115,
+      546
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi",
+     "meets rose-drop-c-2"
+    ]
+   },
+   {
+    "id": "rose-petal-c",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1042,
+      362,
+      1126,
+      445
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "rose-bud-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      1085,
+      617,
+      1191,
+      711
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "rose-rose-petals-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      996,
+      137,
+      1187,
+      327
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets rose-splash-a",
+     "meets rose-petal-d"
+    ]
+   },
+   {
+    "id": "rose-bud-c",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 15.0,
+     "rotateDeg": 6.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      602,
+      577,
+      790,
+      794
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "reaches the suspension shadow"
+    ]
+   }
+  ],
+  "gulkand": [
+   {
+    "id": "gulkand-hero-ml",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      545,
+      361,
+      759,
+      539
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the story column margin (x<544)"
+    ]
+   },
+   {
+    "id": "gulkand-petal-fg-tr",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      972,
+      97,
+      1182,
+      315
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-dollop-br",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1028,
+      617,
+      1170,
+      758
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-petal-rear-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      1102,
+      358,
+      1191,
+      481
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "gulkand-petal-rear-bl",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      626,
+      634,
+      751,
+      754
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-piece-l",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      644,
+      251,
+      735,
+      324
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-fennel-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      957,
+      92,
+      1004,
+      130
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-mukhwas-pink-r",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1010,
+      538,
+      1089,
+      614
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-mukhwas-yellow-l",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      595,
+      576,
+      623,
+      623
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "gulkand-piece-far-r",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1143,
+      316,
+      1184,
+      355
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "chocolate": [
+   {
+    "id": "chocolate-ribbon-a",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      638,
+      252,
+      1077,
+      498
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets chocolate-curl-b"
+    ]
+   },
+   {
+    "id": "chocolate-drop-b",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      799,
+      102,
+      835,
+      138
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "chocolate-bean-a",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      659,
+      160,
+      714,
+      199
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "chocolate-drop-d",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1111,
+      514,
+      1151,
+      554
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "chocolate-bean-b",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      743,
+      544,
+      783,
+      598
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "chocolate-bean-c",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 1.0,
+     "rotateDeg": 0.8,
+     "scalePct": 0.5,
+     "envelopeBounds": [
+      1079,
+      110,
+      1128,
+      142
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets chocolate-dark-chocolate-hero"
+    ]
+   },
+   {
+    "id": "chocolate-curl-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      637,
+      237,
+      736,
+      326
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "chocolate-chunk-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      619,
+      397,
+      734,
+      510
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "chocolate-chunk-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      1009,
+      475,
+      1102,
+      567
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "chocolate-curl-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      1047,
+      361,
+      1138,
+      433
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets chocolate-ribbon-a"
+    ]
+   },
+   {
+    "id": "chocolate-chunk-d",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1090,
+      622,
+      1180,
+      728
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "chocolate-dark-chocolate-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      990,
+      143,
+      1187,
+      324
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets chocolate-bean-c"
+    ]
+   },
+   {
+    "id": "chocolate-chunk-c",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 5.0,
+     "rotateDeg": 2.0,
+     "scalePct": 1.0,
+     "envelopeBounds": [
+      607,
+      584,
+      802,
+      772
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "reaches the suspension shadow",
+     "meets chocolate-bean-b"
+    ]
+   }
+  ],
+  "butterscotch": [
+   {
+    "id": "bs-ribbon-behind",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      624,
+      403,
+      1112,
+      773
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-hero-tl",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      545,
+      139,
+      735,
+      277
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the story column margin (x<544)",
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "bs-chunk-fg-r",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1034,
+      408,
+      1181,
+      529
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-drop-tr",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1027,
+      116,
+      1124,
+      264
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-chunk-bl",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      605,
+      585,
+      725,
+      695
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-chunk-rear-r",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1098,
+      614,
+      1180,
+      677
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-drop-rear-l",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      661,
+      381,
+      738,
+      459
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-crumb-fg",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      1002,
+      754,
+      1079,
+      825
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-crumb-far-top",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      966,
+      97,
+      996,
+      123
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "bs-crumb-l",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0,
+     "envelopeBounds": [
+      686,
+      504,
+      753,
+      575
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   }
+  ],
+  "paan": [
+   {
+    "id": "paan-tutti-a",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      799,
+      102,
+      836,
+      139
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-tutti-b",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      663,
+      159,
+      698,
+      192
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-gulkand-piece-b",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1113,
+      516,
+      1154,
+      549
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-tutti-c",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      737,
+      549,
+      776,
+      586
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-tutti-e",
+    "layer": "fine",
+    "proposed": {
+     "translatePx": 24,
+     "rotateDeg": 12,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 18.0,
+     "rotateDeg": 9.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1014,
+      764,
+      1079,
+      828
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the rail zone (y>834)"
+    ]
+   },
+   {
+    "id": "paan-tutti-g",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 0.25,
+     "translatePx": 1.0,
+     "rotateDeg": 0.8,
+     "scalePct": 0.5,
+     "envelopeBounds": [
+      1080,
+      111,
+      1111,
+      141
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets paan-betel-leaf-hero"
+    ]
+   },
+   {
+    "id": "paan-leaf-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 6.0,
+     "rotateDeg": 3.0,
+     "scalePct": 1.5,
+     "envelopeBounds": [
+      616,
+      248,
+      746,
+      346
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "paan-gulkand-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      614,
+      407,
+      727,
+      519
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-leaf-c",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      1007,
+      447,
+      1113,
+      592
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "paan-gulkand-c",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1042,
+      354,
+      1132,
+      445
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-leaf-e",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1081,
+      612,
+      1178,
+      742
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "paan-betel-leaf-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      984,
+      141,
+      1185,
+      332
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets paan-tutti-g"
+    ]
+   },
+   {
+    "id": "paan-tutti-frutti-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 10.0,
+     "rotateDeg": 4.0,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      596,
+      581,
+      819,
+      773
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "reaches the suspension shadow"
+    ]
+   }
+  ],
+  "anjeer": [
+   {
+    "id": "anjeer-honey-ribbon-a",
+    "layer": "rear",
+    "proposed": {
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 8,
+     "rotateDeg": 4,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      646,
+      183,
+      1118,
+      485
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-fig-fragment-a",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      786,
+      95,
+      843,
+      139
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-honey-drop-d",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1112,
+      289,
+      1143,
+      321
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-fig-fragment-c",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1127,
+      631,
+      1191,
+      685
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-honey-drop-c",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      745,
+      559,
+      778,
+      601
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-honey-drop-b",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      992,
+      715,
+      1021,
+      763
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-fig-half-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      629,
+      188,
+      732,
+      320
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "anjeer-fig-half-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1004,
+      483,
+      1150,
+      633
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-honey-drop-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1081,
+      364,
+      1145,
+      456
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-fig-fragment-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      655,
+      435,
+      759,
+      528
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "anjeer-fig-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.5,
+     "translatePx": 10.0,
+     "rotateDeg": 4.0,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      973,
+      107,
+      1197,
+      357
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview"
+    ]
+   },
+   {
+    "id": "anjeer-honey-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 15.0,
+     "rotateDeg": 6.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      595,
+      580,
+      823,
+      765
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "meets anjeer-honey-drop-c"
+    ]
+   }
+  ],
+  "dryfruit": [
+   {
+    "id": "dryfruit-pista-12",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      622,
+      393,
+      664,
+      432
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-pista-16",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1149,
+      293,
+      1186,
+      326
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-almond-sliver-a",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      918,
+      105,
+      962,
+      130
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-cashew-crumb-a",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      696,
+      366,
+      728,
+      399
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-pista-18",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      1054,
+      726,
+      1082,
+      756
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-raisin-c",
+    "layer": "distant",
+    "proposed": {
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 4,
+     "rotateDeg": 3,
+     "scalePct": 2.0,
+     "envelopeBounds": [
+      686,
+      160,
+      731,
+      191
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-pista-05",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 9.0,
+     "rotateDeg": 4.5,
+     "scalePct": 2.2,
+     "envelopeBounds": [
+      636,
+      228,
+      737,
+      305
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "touches the kulfi"
+    ]
+   },
+   {
+    "id": "dryfruit-cashew-whole-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1018,
+      464,
+      1148,
+      571
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-raisin-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1090,
+      381,
+      1173,
+      460
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-almond-slice-a",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      674,
+      419,
+      747,
+      520
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-pista-07",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      978,
+      627,
+      1061,
+      727
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-cashew-whole-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      627,
+      107,
+      733,
+      197
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-raisin-b",
+    "layer": "main",
+    "proposed": {
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0
+    },
+    "safe": {
+     "factor": 1,
+     "translatePx": 12,
+     "rotateDeg": 6,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      1094,
+      581,
+      1175,
+      641
+     ]
+    },
+    "restricted": false,
+    "limitingFactors": []
+   },
+   {
+    "id": "dryfruit-cashew-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0,
+     "translatePx": 0,
+     "rotateDeg": 0,
+     "scalePct": 0.0,
+     "envelopeBounds": [
+      994,
+      137,
+      1181,
+      337
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "enters the next-flavour preview",
+     "meets dryfruit-pista-16"
+    ]
+   },
+   {
+    "id": "dryfruit-raisins-hero",
+    "layer": "foreground",
+    "proposed": {
+     "translatePx": 20,
+     "rotateDeg": 8,
+     "scalePct": 4.0
+    },
+    "safe": {
+     "factor": 0.75,
+     "translatePx": 15.0,
+     "rotateDeg": 6.0,
+     "scalePct": 3.0,
+     "envelopeBounds": [
+      595,
+      565,
+      834,
+      771
+     ]
+    },
+    "restricted": true,
+    "limitingFactors": [
+     "reaches the suspension shadow"
+    ]
+   }
+  ]
+ }
+}

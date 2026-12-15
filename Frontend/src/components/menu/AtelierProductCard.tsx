@@ -1,6 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import type { Product } from "@/data/products";
+import { useNavigate } from "react-router-dom";
 import ProductDetailModal from "@/components/ProductDetailModal";
+import { roomPathForProduct, roomSupported } from "@/data/tastingRoom/media";
 import ProductBadge from "@/components/menu/ProductBadge";
 import ProductPurchaseControl from "@/components/menu/ProductPurchaseControl";
 import { accentFor, collectionLabel, highlights, lines } from "@/data/atelier";
@@ -8,12 +10,21 @@ import { accentFor, collectionLabel, highlights, lines } from "@/data/atelier";
 /**
  * The Kulfi Atelier product card: photograph, badge, collection label, name,
  * editorial line, ingredient highlights, price, Add to bag and a Discover
- * link. The photograph, the name and the Discover link each open the
- * existing product detail modal; the purchase control is a separate sibling,
+ * link. The photograph and the name open the existing product detail modal;
+ * Discover opens the flavour's Private Tasting Room on supported desktop
+ * windows (and the modal elsewhere); the purchase control is a separate sibling,
  * so buying never opens the modal.
  */
 const AtelierProductCard = ({ product, eager = false }: { product: Product; eager?: boolean }) => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  // Discover opens this flavour's Private Tasting Room on desktop windows the
+  // rooms are validated for; elsewhere it keeps opening the detail modal
+  const discover = () => {
+    const path = roomPathForProduct(product.id);
+    if (path && roomSupported()) navigate(path);
+    else setOpen(true);
+  };
   const accent = accentFor(product.category);
   const notes = highlights[product.id];
 
@@ -57,7 +68,7 @@ const AtelierProductCard = ({ product, eager = false }: { product: Product; eage
             <span className="sr-only">Price </span>₹{product.price}
           </p>
           <ProductPurchaseControl product={product} />
-          <button type="button" className="at-discover" onClick={() => setOpen(true)}>
+          <button type="button" className="at-discover" onClick={discover}>
             Discover this flavour<span className="sr-only">: {product.name}</span>
           </button>
         </div>

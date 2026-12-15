@@ -1,0 +1,118 @@
+/* ---------------------------------------------------------------
+   Private Tasting Room (pages/TastingRoomPage.tsx)
+   Everything is scoped to .tr. The room is laid out in a fixed
+   1440 x 900 design frame that scales uniformly with the window
+   (min(W/1440, H/900)) and stays centred; the colour world fills the
+   whole window behind it. Room colours arrive as CSS variables from
+   data/tastingRoom/rooms.json.
+   --------------------------------------------------------------- */
+.tr {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Nunito", sans-serif;
+  line-height: normal;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.tr *, .tr *::before, .tr *::after { box-sizing: border-box; }
+.tr-frame {
+  position: relative;
+  flex: none;
+  width: 1440px;
+  height: 900px;
+  zoom: var(--tr-s);
+}
+@supports not (zoom: 1) {
+  .tr-frame { transform: scale(var(--tr-s)); }
+}
+.tr-stage { position: absolute; inset: 0; }
+.tr-stage img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+
+/* header */
+.tr-header {
+  position: absolute; left: 40px; right: 40px; top: 22px; height: 44px; z-index: 9;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--ink);
+}
+.tr-header a, .tr-header button { color: inherit; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 6px 8px; margin: -6px -8px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.tr-header .tr-logo { padding: 0; margin: 0; display: block; width: 78.6px; height: 40px; overflow: hidden; position: relative; }
+.tr-logo img { position: absolute; max-width: none; width: 117px; height: 117px; left: -18.3px; top: -27.9px; }
+.tr-bag b { background: var(--btnBg); color: var(--btnFg); font-size: 12px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; padding: 0 6px; }
+
+/* story column */
+.tr-story { position: absolute; left: 96px; top: 451px; transform: translateY(-50%); width: 440px; z-index: 9; }
+.tr-label { font-size: var(--fs-label, 13px); line-height: 1.2; letter-spacing: .18em; text-transform: uppercase; color: var(--label); font-weight: 700; margin: 0; }
+.tr-title { font-family: "Playfair Display", serif; font-weight: 600; line-height: .98; margin: 14px 0 0; letter-spacing: -.012em; white-space: nowrap; color: var(--ink); }
+.tr-title span { display: inline-block; }
+.tr-desc { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; font-size: var(--fs-desc, 22px); line-height: 1.42; color: var(--ink2); max-width: 400px; margin: 18px 0 0; text-wrap: pretty; }
+.tr-rule { width: 48px; height: 2px; background: var(--accent); margin: 22px 0 14px; }
+.tr-notes { font-size: var(--fs-notes, 15px); line-height: 1.5; font-weight: 600; color: var(--ink2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; list-style: none; padding: 0; margin: 0; max-width: 420px; }
+.tr-notes li { display: flex; align-items: center; white-space: nowrap; }
+.tr-notes li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin: 0 11px; }
+.tr-price { font-family: "Playfair Display", serif; font-weight: 600; font-size: 32px; line-height: 1; margin: 24px 0 22px; font-variant-numeric: lining-nums; color: var(--ink); }
+.tr-row { display: flex; gap: 24px; align-items: center; }
+.tr-buy { height: 52px; padding: 0 28px; background: var(--btnBg); color: var(--btnFg); border: 0; border-radius: 5px; display: flex; align-items: center; gap: 12px; font-family: inherit; font-size: var(--fs-buy, 14px); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; cursor: pointer; }
+.tr-buy-plus { font-size: 18px; line-height: 1; }
+.tr-link { font-family: inherit; font-size: var(--fs-link, 15px); font-weight: 600; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 3px; border-radius: 0; cursor: pointer; }
+
+/* story panel (Option A, inline disclosure) */
+.tr-sp { margin-top: 20px; padding: 20px 22px 18px; background: color-mix(in srgb, var(--btnFg) 72%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-radius: 8px; max-width: 440px; }
+.tr-sp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tr-sp-k { font-family: "Nunito", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--label); margin: 0; outline: none; }
+.tr-sp-x { font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink); display: flex; gap: 6px; align-items: center; background: none; border: 0; padding: 6px 10px; margin: -6px -10px; border-radius: 6px; cursor: pointer; }
+.tr-sp-x span { font-size: 20px; line-height: 1; }
+.tr-sp-p { font-size: var(--fs-sp, 17px); line-height: 1.65; color: var(--ink); margin: 0 0 14px; }
+
+/* next-flavour preview */
+.tr-next { position: absolute; left: 1206px; top: 372px; width: 150px; z-index: 9; text-align: center; }
+.tr-next small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); margin-bottom: 8px; }
+.tr-next-go { display: block; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); font: inherit; border-radius: 6px; }
+.tr-next-go img { height: 112px; width: auto; max-width: none; opacity: .85; display: inline; vertical-align: baseline; }
+.tr-next-go span { display: block; font-family: "Playfair Display", serif; font-weight: 600; font-size: 18px; color: var(--ink); margin-top: 6px; }
+.tr-arrows { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.tr-arrows button { width: 40px; height: 40px; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: color-mix(in srgb, var(--btnFg) 30%, transparent); color: var(--ink); cursor: pointer; font-family: inherit; padding: 0; }
+
+/* collection rail and position */
+.tr-rail { position: absolute; left: 96px; right: 96px; top: 842px; display: flex; justify-content: space-between; align-items: center; z-index: 9; }
+.tr-rail-c { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tr-rail-c button { font-family: inherit; font-size: 14px; font-weight: 600; color: var(--navInactive); letter-spacing: .04em; padding: 8px 14px; border-radius: 18px; border: 1px solid transparent; background: none; cursor: pointer; }
+.tr-rail-c button[aria-current="true"] { color: var(--navActive); border-color: color-mix(in srgb, var(--ink) 50%, transparent); background: color-mix(in srgb, var(--btnFg) 45%, transparent); }
+.tr-pos { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--ink); margin: 0; }
+.tr-pos em { color: var(--navInactive); font-style: normal; }
+.tr-bar { width: 120px; height: 2px; background: var(--progressTrack); position: relative; }
+.tr-bar i { position: absolute; left: 0; top: 0; height: 2px; background: var(--progress); }
+
+/* room-specific focus ring */
+.tr :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.tr-sp-k:focus-visible { outline: none; }
+
+/* ---------------------------------------------------------------
+   Compact fallback (windows below 1152 x 720). A plain, stacked
+   product view so phones and small windows can still read, add to
+   bag and move between flavours. It is a safe interim layout, not
+   the tasting-room mobile design.
+   --------------------------------------------------------------- */
+.trf { background: var(--trf-bg); color: var(--ink); min-height: 100vh; padding: 1.25rem 1.25rem 3rem; }
+.trf-inner { max-width: 34rem; margin: 0 auto; }
+.trf-back { display: inline-block; font-weight: 700; font-size: .95rem; color: var(--ink); padding: .5rem 0; text-decoration: none; }
+.trf-figure { display: flex; justify-content: center; margin: .5rem 0 1rem; }
+.trf-figure img { height: min(52vh, 22rem); width: auto; filter: var(--trf-shadow); }
+.trf .tr-label { font-size: .75rem; }
+.trf-title { font-family: "Playfair Display", serif; font-weight: 600; font-size: clamp(2.4rem, 12vw, 3.4rem); line-height: 1; margin: .5rem 0 0; color: var(--ink); overflow-wrap: anywhere; }
+.trf .tr-desc { font-size: 1.15rem; max-width: none; margin-top: .75rem; }
+.trf .tr-notes { font-size: .95rem; max-width: none; margin-top: 1rem; }
+.trf .tr-notes li { white-space: normal; }
+.trf .tr-price { font-size: 1.75rem; margin: 1.25rem 0 1rem; }
+.trf-buy { max-width: 20rem; }
+.trf-story { margin-top: 1.5rem; }
+.trf-story summary { cursor: pointer; font-weight: 700; color: var(--ink); width: fit-content; border-bottom: 1px solid var(--accent); padding-bottom: 2px; list-style: none; }
+.trf-story summary::-webkit-details-marker { display: none; }
+.trf-story p { margin-top: .75rem; line-height: 1.65; }
+.trf-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
+.trf-nav a { color: var(--ink); font-weight: 700; text-decoration: none; padding: .5rem 0; min-height: 44px; display: flex; align-items: center; }
+.trf :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }

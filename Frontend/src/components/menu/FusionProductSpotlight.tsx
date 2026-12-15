@@ -1,6 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import type { Product } from "@/data/products";
+import { useNavigate } from "react-router-dom";
 import ProductDetailModal from "@/components/ProductDetailModal";
+import { roomPathForProduct, roomSupported } from "@/data/tastingRoom/media";
 import ProductBadge from "@/components/menu/ProductBadge";
 import ProductPurchaseControl from "@/components/menu/ProductPurchaseControl";
 import { accentFor, collectionLabel, highlights, lines, spotlightCopy } from "@/data/atelier";
@@ -13,6 +15,14 @@ import { accentFor, collectionLabel, highlights, lines, spotlightCopy } from "@/
  */
 const FusionProductSpotlight = ({ product }: { product: Product }) => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  // Discover opens this flavour's Private Tasting Room on desktop windows the
+  // rooms are validated for; elsewhere it keeps opening the detail modal
+  const discover = () => {
+    const path = roomPathForProduct(product.id);
+    if (path && roomSupported()) navigate(path);
+    else setOpen(true);
+  };
   const accent = accentFor(product.category);
   const notes = highlights[product.id];
 
@@ -49,7 +59,7 @@ const FusionProductSpotlight = ({ product }: { product: Product }) => {
           <span className="sr-only">Price </span>₹{product.price}
         </p>
         <ProductPurchaseControl product={product} />
-        <button type="button" className="at-discover" onClick={() => setOpen(true)}>
+        <button type="button" className="at-discover" onClick={discover}>
           Discover this flavour<span className="sr-only">: {product.name}</span>
         </button>
       </div>
