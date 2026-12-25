@@ -234,7 +234,9 @@ const FlavourSlider = () => {
       window.clearTimeout(fallbackTimer);
       const p = pick(i);
       p.video?.pause();
-      gsap.set([p.video, p.poster].filter(Boolean), { autoAlpha: 0 });
+      // a flavour without a motion video has nothing to hide
+      const media = [p.video, p.poster].filter(Boolean);
+      if (media.length) gsap.set(media, { autoAlpha: 0 });
       gsap.set(p.pieces, { autoAlpha: 1 });
     };
 
@@ -248,7 +250,9 @@ const FlavourSlider = () => {
       gsap.set(s, { autoAlpha: i === 0 ? 1 : 0, zIndex: i === 0 ? 2 : 1 });
       gsap.set(bgs[i], { autoAlpha: i === 0 ? 1 : 0, x: 0, zIndex: i === 0 ? 2 : 1 });
       const p = pick(i);
-      gsap.set([p.video, p.poster].filter(Boolean), { autoAlpha: 0 });
+      // a flavour without a motion video has nothing to hide
+      const media = [p.video, p.poster].filter(Boolean);
+      if (media.length) gsap.set(media, { autoAlpha: 0 });
     });
     stage.style.setProperty("--ink", flavours[0].theme.ink);
     stage.style.setProperty("--on-ink", onInk(flavours[0]));

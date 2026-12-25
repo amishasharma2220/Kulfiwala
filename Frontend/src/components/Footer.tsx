@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-8">
           <div>
             <h3 className="font-heading text-2xl font-bold mb-3">Kulfiwala</h3>
-            <p className="font-body text-sm opacity-80">Bringing you the finest traditional Indian kulfi since 1965. Made with love, served with joy.</p>
+            <p className="font-body text-sm opacity-80">Indian kulfi in classic, fruity and fusion flavours. Made with love, served with joy.</p>
           </div>
           <nav aria-label="Footer navigation">
             <h4 className="font-heading font-bold mb-3">Quick Links</h4>
@@ -22,15 +22,14 @@ const Footer = () => {
           </nav>
           <div>
             <h4 className="font-heading font-bold mb-3">Contact</h4>
-            <address className="space-y-2 font-body text-sm opacity-80 not-italic">
-              <p><a href="mailto:info@kulfiwala.com" className="hover:opacity-100">info@kulfiwala.com</a></p>
-              <p><a href="tel:+919876543210" className="hover:opacity-100">+91 98765 43210</a></p>
-              <p>Connaught Place, New Delhi</p>
-            </address>
+            <div className="space-y-2 font-body text-sm">
+              <Link to="/contact" className="block opacity-80 hover:opacity-100 transition-opacity">Contact us</Link>
+            </div>
           </div>
         </div>
         <div className="border-t border-kulfi-cream/20 mt-8 pt-6 text-center font-body text-sm opacity-60">
           © {year} Kulfiwala. All rights reserved.
+          <p className="mt-1 text-xs">Kulfiwala is a concept project. Store locations shown are illustrative and not operational.</p>
         </div>
       </div>
     </footer>

@@ -117,7 +117,7 @@ const HeroSection = () => {
             className="hero-rise inline-flex items-center gap-2 rounded-full border border-primary/40 bg-kulfi-brown/40 px-4 py-1.5 font-body text-sm font-bold text-kulfi-cream backdrop-blur-sm"
             style={{ animationDelay: "150ms" }}
           >
-            {user ? `👋 Hi, ${firstName || "User"} — welcome back!` : "🍦 Handcrafted Since 1965"}
+            {user ? `👋 Hi, ${firstName || "User"} — welcome back!` : "🍦 Classic Indian Kulfi"}
           </span>
 
           <h1
@@ -131,7 +131,7 @@ const HeroSection = () => {
             className="hero-rise mt-5 max-w-md font-body text-lg leading-relaxed text-kulfi-cream/85 xl:text-base 2xl:text-lg"
             style={{ animationDelay: "480ms" }}
           >
-            Authentic Indian kulfi made with pure milk, saffron, and love. Every bite takes you back to the streets of Old Delhi.
+            Creamy Indian kulfi in saffron, pistachio, rose and more. Every bite takes you back to the streets of Old Delhi.
           </p>
 
           <div className="hero-rise mt-9 flex flex-wrap gap-3 xl:mt-8 2xl:gap-4" style={{ animationDelay: "640ms" }}>

@@ -90,7 +90,7 @@ const SignupPage = () => {
           </div>
           <div>
             <Label htmlFor="phone" className="font-body text-sm font-semibold">Phone (optional)</Label>
-            <Input id="phone" type="tel" placeholder="+91 98765 43210" className="mt-1" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <Input id="phone" type="tel" placeholder="10-digit mobile number" className="mt-1" value={phone} onChange={(e) => setPhone(e.target.value)} />
           </div>
           <div>
             <Label htmlFor="password" className="font-body text-sm font-semibold">Password *</Label>

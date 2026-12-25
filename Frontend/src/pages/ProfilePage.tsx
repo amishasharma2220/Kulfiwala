@@ -186,7 +186,7 @@ const ProfilePage = () => {
                 </div>
                 <div>
                   <Label className="font-body text-sm font-semibold">Phone</Label>
-                  <Input className="mt-1" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 98765 43210" />
+                  <Input className="mt-1" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="10-digit mobile number" />
                 </div>
               </>
             ) : (

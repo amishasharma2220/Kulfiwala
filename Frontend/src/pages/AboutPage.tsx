@@ -5,7 +5,7 @@ const AboutPage = () => (
     <div className="text-center mb-12">
       <h1 className="font-heading text-4xl font-bold">About <span className="text-primary">Kulfiwala</span></h1>
       <p className="text-muted-foreground font-body mt-2 max-w-xl mx-auto">
-        A legacy of authentic Indian kulfi, handcrafted with love since 1965.
+        A celebration of Indian kulfi, from timeless classics to modern favourites.
       </p>
     </div>
 
@@ -15,19 +15,18 @@ const AboutPage = () => (
         <h2 className="font-heading text-2xl font-bold mb-4">Our Story</h2>
         <div className="space-y-4 font-body text-muted-foreground text-sm leading-relaxed">
           <p>
-            It all started on the bustling streets of Chandni Chowk in Old Delhi, where our founder, 
-            <strong className="text-foreground"> Shri Ram Prasad ji</strong>, began selling his family's secret kulfi recipe 
-            from a small wooden cart in 1965.
+            Kulfi is one of India's best-loved desserts: dense, creamy and slowly set rather than churned, 
+            enjoyed from street carts and sweet shops across the country on long summer evenings.
           </p>
           <p>
-            What made his kulfi special was the slow-cooking process — simmering pure buffalo milk for hours, 
-            infusing it with hand-ground cardamom, premium Kashmiri saffron, and chopped dry fruits. 
-            Every kulfi was set in traditional earthen moulds, giving it the unmistakable creamy texture.
+            Kulfiwala brings that dessert online, with flavours that range from saffron, pistachio and cardamom 
+            to fruity, floral, modern and fusion recipes. Every flavour has its own private tasting room, 
+            so you can explore it before you choose.
           </p>
           <p>
-            Three generations later, Kulfiwala has grown from a single cart to over 50 stores across India, 
-            but our commitment remains the same — <strong className="text-foreground">100% natural ingredients, 
-            no preservatives, and the same time-honoured recipes</strong> that made people fall in love with our kulfi.
+            Kulfiwala is a concept brand: <strong className="text-foreground">the store locations shown on this site 
+            are illustrative and not operational</strong>. What it shares is a love for kulfi, and we would love to hear 
+            your own kulfi memory.
           </p>
         </div>
       </div>
@@ -38,10 +37,10 @@ const AboutPage = () => (
       <h2 className="font-heading text-2xl font-bold text-center mb-8">What We Stand For</h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { icon: Heart, title: "Made with Love", desc: "Every kulfi is handcrafted with care and passion." },
-          { icon: Leaf, title: "All Natural", desc: "Zero preservatives, zero artificial colours or flavours." },
-          { icon: Award, title: "Premium Quality", desc: "Only the finest ingredients from trusted sources." },
-          { icon: Users, title: "Community First", desc: "Supporting local dairy farmers and artisans." },
+          { icon: Heart, title: "Made with Love", desc: "Every flavour is presented with care and attention." },
+          { icon: Leaf, title: "Classic Roots", desc: "Inspired by the kulfi of Indian streets and sweet shops." },
+          { icon: Award, title: "Six Collections", desc: "From classic to fusion, a flavour for every mood." },
+          { icon: Users, title: "Shared Memories", desc: "Every kulfi lover has a story. Tell us yours." },
         ].map((v, i) => (
           <div key={i} className="bg-card rounded-xl p-6 shadow-card text-center">
             <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary mb-3">
@@ -58,10 +57,10 @@ const AboutPage = () => (
     <div className="max-w-3xl mx-auto mt-16 gradient-warm rounded-2xl p-8">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         {[
-          { num: "60+", label: "Years of Legacy" },
-          { num: "50+", label: "Stores" },
-          { num: "18+", label: "Flavours" },
-          { num: "10M+", label: "Happy Customers" },
+          { num: "19", label: "Flavours" },
+          { num: "6", label: "Collections" },
+          { num: "19", label: "Tasting Rooms" },
+          { num: "3", label: "Sweet Memories" },
         ].map((s, i) => (
           <div key={i}>
             <p className="font-heading text-3xl font-extrabold text-primary">{s.num}</p>

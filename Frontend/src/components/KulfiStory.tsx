@@ -103,7 +103,7 @@ const DEPTH: Record<Layer, { drift: number; z: number; blur: number; opacity: nu
 // Supporting copy is taken from the real menu, not written for the animation
 const byId = (id: string) => products.find((p) => p.id === id);
 const LABELS = [
-  { key: "intro", title: "Since 1965", body: "Authentic Indian kulfi from the heart of Old Delhi." },
+  { key: "intro", title: "Timeless Kulfi", body: "Classic Indian kulfi, inspired by the streets of Old Delhi." },
   { key: "pista", title: byId("1")?.name ?? "Pista Kulfi", body: byId("1")?.description ?? "" },
   { key: "kesar", title: byId("2")?.name ?? "Kesar Kulfi", body: byId("2")?.description ?? "" },
   { key: "elaichi", title: byId("10")?.name ?? "Elaichi Kulfi", body: byId("10")?.description ?? "" },

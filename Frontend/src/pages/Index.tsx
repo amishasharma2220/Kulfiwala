@@ -3,7 +3,7 @@ import { ArrowRight, Truck, Award, Clock, Heart, Leaf, Star } from "lucide-react
 import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import ArtOfKulfiMaking from "@/components/craft/ArtOfKulfiMaking";
-import Testimonials from "@/components/Testimonials";
+import SweetMemories from "@/components/sweet-memories/SweetMemories";
 import HeroSection from "@/components/HeroSection";
 import KulfiStory from "@/components/KulfiStory";
 import FlavourSlider from "@/components/flavours/FlavourSlider";
@@ -31,10 +31,10 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: Award, label: "100% Natural", desc: "No preservatives" },
-              { icon: Star, label: "Premium Quality", desc: "Finest ingredients" },
-              { icon: Truck, label: "Fast Delivery", desc: "Within 30 mins" },
-              { icon: Clock, label: "Fresh Daily", desc: "Made every morning" },
+              { icon: Award, label: "Six Collections", desc: "Classic to fusion" },
+              { icon: Star, label: "19 Flavours", desc: "One for every mood" },
+              { icon: Truck, label: "Order Online", desc: "In a few simple steps" },
+              { icon: Clock, label: "Tasting Rooms", desc: "Explore every flavour" },
             ].map((f, i) => (
               <div key={i} className="text-center p-4">
                 <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary mb-3">
@@ -74,13 +74,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 gradient-warm">
-        <div className="container mx-auto px-4">
-          <h2 className="font-heading text-3xl font-bold text-center mb-10">What Our <span className="text-primary">Customers</span> Say</h2>
-          <Testimonials count={3} />
-        </div>
-      </section>
+      {/* Sweet Memories */}
+      <SweetMemories />
 
       {/* About Us Preview */}
       <section className="py-16">
@@ -88,15 +83,15 @@ const Index = () => {
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">Our <span className="text-primary">Story</span></h2>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Since 1965, Kulfiwala has been crafting authentic Indian kulfi from the heart of Old Delhi. 
-              Three generations of passion, 100% natural ingredients, and the same time-honoured recipes 
-              that have won the hearts of millions.
+              Kulfiwala celebrates Indian kulfi: dense, creamy and slowly set, in flavours that run from 
+              saffron and pistachio to rose, mango and modern fusions. A concept brand made for everyone 
+              who remembers their first kulfi.
             </p>
             <div className="flex justify-center gap-8 mt-8">
               {[
                 { icon: Heart, label: "Made with Love" },
-                { icon: Leaf, label: "All Natural" },
-                { icon: Award, label: "Premium Quality" },
+                { icon: Leaf, label: "Classic Roots" },
+                { icon: Award, label: "Six Collections" },
               ].map((v, i) => (
                 <div key={i} className="text-center">
                   <div className="inline-flex items-center justify-center h-10 w-10 rounded-full bg-primary/10 text-primary mb-2">
@@ -117,7 +112,7 @@ const Index = () => {
       <section className="py-20 gradient-hero text-center">
         <div className="container mx-auto px-4">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground">Ready to Taste the Magic?</h2>
-          <p className="text-primary-foreground/80 font-body mt-3 text-lg">Order now and get free delivery on your first order!</p>
+          <p className="text-primary-foreground/80 font-body mt-3 text-lg">Explore the menu and find your new favourite.</p>
           <Link
             to="/menu"
             className="inline-flex items-center gap-2 bg-kulfi-brown text-kulfi-cream px-8 py-3 rounded-full font-body font-bold text-lg mt-8 hover:bg-kulfi-brown/90 transition-colors"

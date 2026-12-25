@@ -5,10 +5,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
-import Testimonials from "@/components/Testimonials";
+import { Send } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import MemoryForm from "@/components/sweet-memories/MemoryForm";
 
 const ContactPage = () => {
+  const [params] = useSearchParams();
+  if (params.get("topic") === "memory") return <MemoryForm />;
+  return <GeneralContact />;
+};
+
+const GeneralContact = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
@@ -40,29 +47,7 @@ const ContactPage = () => {
         <p className="text-muted-foreground font-body mt-2">We'd love to hear from you</p>
       </div>
 
-      <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-        {/* Contact Info */}
-        <div className="space-y-6">
-          <h2 className="font-heading text-xl font-bold">Get in Touch</h2>
-          <div className="space-y-4">
-            {[
-              { icon: Phone, label: "Phone", value: "+91 98765 43210" },
-              { icon: Mail, label: "Email", value: "hello@kulfiwala.in" },
-              { icon: MapPin, label: "Head Office", value: "Chandni Chowk, Old Delhi, India - 110006" },
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3 bg-card rounded-xl p-4 shadow-card">
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                  <item.icon className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-heading font-bold text-sm">{item.label}</p>
-                  <p className="text-sm text-muted-foreground font-body">{item.value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
+      <div className="max-w-xl mx-auto">
         {/* Contact Form */}
         <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-6 shadow-card space-y-4">
           <h2 className="font-heading text-xl font-bold">Send a Message</h2>
@@ -83,14 +68,6 @@ const ContactPage = () => {
           </Button>
         </form>
       </div>
-
-      {/* Customer Testimonials */}
-      <section className="max-w-4xl mx-auto mt-16">
-        <h2 className="font-heading text-2xl md:text-3xl font-bold text-center mb-8">
-          What Our <span className="text-primary">Customers</span> Say
-        </h2>
-        <Testimonials variant="detailed" />
-      </section>
     </div>
   );
 };

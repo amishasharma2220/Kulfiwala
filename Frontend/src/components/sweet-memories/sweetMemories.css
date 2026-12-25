@@ -1,0 +1,129 @@
+/* ---------------------------------------------------------------
+   Sweet Memories (homepage, after Our Bestsellers)
+   Scoped to .smem. Colours are the Floating Flavours brand tokens.
+   Gold is decoration only (3.0:1 on ivory), never text.
+   --------------------------------------------------------------- */
+.smem {
+  --sm-ground: #F3EEE2;
+  --sm-parch: #E8DCC7;
+  --sm-gold: #A58A58;
+  --sm-esp: #3B291B;
+  --sm-cocoa: #795735;
+  --sm-muted: #6E5F4B;
+  --sm-page: hsl(var(--background));
+  position: relative;
+  padding: 64px 0;
+  background: linear-gradient(var(--sm-page), var(--sm-ground) 64px, var(--sm-ground) calc(100% - 64px), var(--sm-page));
+  color: var(--sm-esp);
+  font: 16px/1.55 "Nunito", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.smem *, .smem *::before, .smem *::after { box-sizing: border-box; min-width: 0; }
+.smem :focus-visible { outline: 2px solid var(--sm-esp); outline-offset: 3px; }
+.smem-in { max-width: 1440px; margin: 0 auto; display: grid; }
+
+/* photograph stack: every image keeps its bottom-right provenance mark in frame */
+.smem-ph { position: relative; overflow: hidden; background: var(--sm-parch); touch-action: pan-y; }
+.smem-ph img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 50% 100%;
+  opacity: 0; z-index: 1; transition: opacity .5s ease; transform-origin: 100% 100%;
+}
+.smem-ph img.on { opacity: 1; z-index: 2; }
+.smem-ph img.was { opacity: 1; z-index: 1; transition: none; }
+.smem-ph img.z { animation: smem-zoom .9s cubic-bezier(.25, .6, .3, 1); }
+@keyframes smem-zoom { from { transform: scale(1.03); } to { transform: none; } }
+
+.smem-eb { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--sm-cocoa); }
+.smem-h { margin: 14px 0 0; font: 600 64px/1.02 "Playfair Display", Georgia, serif; letter-spacing: -.018em; color: var(--sm-esp); }
+.smem-h span { display: block; }
+.smem-h .l2 { font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+
+.smem-sts { display: grid; }
+.smem-st { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+.smem-st.on { opacity: 1; visibility: visible; transition: opacity .5s ease .08s, visibility 0s; }
+.smem-meta { display: flex; align-items: center; gap: 12px; margin: 0; }
+.smem-meta .n { font: 600 22px/1 "Playfair Display", Georgia, serif; color: var(--sm-cocoa); font-variant-numeric: lining-nums; }
+.smem-meta i { display: block; width: 28px; height: 1px; background: var(--sm-gold); }
+.smem-meta .t { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sm-cocoa); }
+.smem-pr { margin: 14px 0 0; font: 400 30px/1.28 "Playfair Display", Georgia, serif; color: var(--sm-esp); text-wrap: pretty; }
+.smem-cp { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: var(--sm-muted); max-width: 420px; text-wrap: pretty; }
+.smem-cta {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; height: 50px; padding: 0 26px;
+  border-radius: 999px; background: var(--sm-esp); color: #F8F4EB; font-weight: 700; font-size: 15px;
+  letter-spacing: .02em; text-decoration: none; white-space: nowrap;
+}
+
+.smem-nav { border-top: 1px solid rgba(59, 41, 27, .16); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 20px; }
+.smem-ths { display: flex; gap: 12px; }
+.smem-th { display: flex; flex-direction: column; gap: 8px; width: 84px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.smem-th .f { position: relative; width: 60px; height: 80px; overflow: hidden; border-radius: 2px; background: var(--sm-parch); }
+.smem-th .f img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; filter: saturate(.75); opacity: .72; transition: opacity .3s, filter .3s; }
+.smem-th .l { font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--sm-muted); }
+.smem-th[aria-current="true"] .f { outline: 1.5px solid var(--sm-esp); outline-offset: 3px; }
+.smem-th[aria-current="true"] .f img { filter: none; opacity: 1; }
+.smem-th[aria-current="true"] .l { color: var(--sm-esp); font-weight: 700; }
+.smem-th:hover .f img { opacity: 1; }
+.smem-arr { display: flex; align-items: center; gap: 8px; padding-top: 18px; }
+.smem-cnt { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .06em; white-space: nowrap; margin-right: 6px; }
+.smem-cnt em { font-style: normal; color: var(--sm-muted); }
+.smem-ab { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(59, 41, 27, .38); background: transparent; display: grid; place-items: center; font-size: 16px; cursor: pointer; color: inherit; font-family: inherit; }
+.smem-ab:hover { background: rgba(59, 41, 27, .06); }
+
+/* reveal: the photograph opens from its top and left edges only, so the
+   bottom-right corner (provenance mark) is never clipped */
+.smem.rv .smem-ph { clip-path: inset(14% 0 0 9%); transition: clip-path 1.3s cubic-bezier(.2, .7, .2, 1); }
+.smem.rv .smem-h span, .smem.rv .smem-eb { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.smem.rv .smem-h .l2 { transition-delay: .14s; }
+.smem.rv.in .smem-ph { clip-path: inset(0); }
+.smem.rv.in .smem-h span, .smem.rv.in .smem-eb { opacity: 1; transform: none; }
+
+/* desktop: 60:40, 820 px photographic band, photo never wider than 864 px */
+@media (min-width: 1152px) {
+  .smem-in { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "ph hd" "ph tx"; height: 820px; }
+  .smem-ph { grid-area: ph; height: 820px; }
+  .smem-ph img { object-position: 50% var(--sm-dy, 100%); }
+  .smem-hd { grid-area: hd; padding: 80px 72px 0 64px; }
+  .smem-tx { grid-area: tx; padding: 40px 72px 64px 64px; display: flex; flex-direction: column; }
+  .smem-h { font-size: clamp(50px, 4.45vw, 64px); }
+  .smem-pr { font-size: clamp(26px, 2.1vw, 30px); }
+  .smem-gap { flex: 1 1 auto; min-height: 24px; max-height: 44px; }
+}
+@media (min-width: 1152px) and (max-width: 1359px) {
+  .smem-hd { padding: 64px 48px 0 48px; }
+  .smem-tx { padding: 32px 48px 52px 48px; }
+}
+/* tablet and small laptops */
+@media (min-width: 700px) and (max-width: 1151px) {
+  .smem { padding: 72px 40px 80px; }
+  .smem-in { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); grid-template-areas: "hd hd" "ph tx"; max-width: 1000px; }
+  .smem-hd { grid-area: hd; margin-bottom: 40px; }
+  .smem-h { font-size: clamp(46px, 6.2vw, 60px); }
+  .smem-ph { grid-area: ph; aspect-ratio: 3 / 4; align-self: start; }
+  .smem-tx { grid-area: tx; padding: 36px 0 0 36px; }
+  .smem-pr { font-size: 26px; }
+  .smem-nav { margin-top: 30px; }
+  .smem-ths .smem-th { width: 96px; }
+  .smem-th .f { width: 56px; height: 75px; }
+  .smem-arr { padding-top: 0; width: 100%; }
+}
+/* mobile: heading first, then a bottom-anchored 4:5 photograph */
+@media (max-width: 699px) {
+  .smem { padding: 64px 0 72px; }
+  .smem-in { grid-template-areas: "hd" "ph" "tx"; }
+  .smem-hd { grid-area: hd; padding: 0 24px; }
+  .smem-ph { grid-area: ph; margin-top: 28px; aspect-ratio: 4 / 5; }
+  .smem-tx { grid-area: tx; padding: 28px 24px 0; }
+  .smem-h { font-size: clamp(34px, 10.3vw, 42px); }
+  .smem-pr { font-size: 24px; }
+  .smem-nav { margin-top: 32px; }
+  .smem-ths { width: 100%; }
+  .smem-ths .smem-th { flex: 1 1 0; width: auto; }
+  .smem-th .f { width: 56px; height: 75px; }
+  .smem-arr { padding-top: 0; width: 100%; }
+}
+@media (max-width: 374px) { .smem-th .f { width: 50px; height: 66px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .smem *, .smem *::before, .smem *::after, .smem.rv .smem-ph { animation: none !important; transition: none !important; }
+}

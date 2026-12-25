@@ -434,7 +434,7 @@ const SignatureSix = () => {
         <div className="s6-backdrop" aria-hidden="true" />
 
         <header className="s6-head">
-          <p className="s6-eyebrow">Handcrafted. Timeless. Indian.</p>
+          <p className="s6-eyebrow">Classic. Timeless. Indian.</p>
           <h2 id="s6-title" className="s6-title">
             <span className="s6-title-inner">The Signature Six.</span>
           </h2>

@@ -39,8 +39,8 @@ export const products: Product[] = [
   { id: "17", name: "Rabri Kulfi", description: "Luscious rabri-layered kulfi with golden strands", price: 95, image: kulfiRabri, category: "Classic", badge: "Chef's Pick" },
 
   // Fruity
-  { id: "4", name: "Mango Kulfi", description: "Fresh Alphonso mango kulfi", price: 95, image: kulfiMango, category: "Fruity", badge: "Seasonal" },
-  { id: "9", name: "Strawberry Kulfi", description: "Fresh strawberry kulfi with real fruit pieces", price: 90, image: kulfiStrawberry, category: "Fruity" },
+  { id: "4", name: "Mango Kulfi", description: "Ripe, sunny mango kulfi", price: 95, image: kulfiMango, category: "Fruity", badge: "Seasonal" },
+  { id: "9", name: "Strawberry Kulfi", description: "Bright, playful strawberry kulfi", price: 90, image: kulfiStrawberry, category: "Fruity" },
   { id: "13", name: "Litchi Kulfi", description: "Refreshing litchi kulfi, light and delicate", price: 85, image: kulfiLitchi, category: "Fruity" },
   { id: "15", name: "Sitaphal Kulfi", description: "Seasonal custard apple kulfi, creamy & sweet", price: 100, image: kulfiSitaphal, category: "Fruity", badge: "Seasonal" },
   { id: "18", name: "Coconut Kulfi", description: "Tropical coconut kulfi with shredded coconut", price: 85, image: kulfiCoconut, category: "Fruity" },
@@ -61,17 +61,18 @@ export const products: Product[] = [
   { id: "11", name: "Dry Fruit Royal Kulfi", description: "Loaded with pistachios, almonds, cashews & raisins", price: 120, image: kulfiDryfruit, category: "Premium", badge: "Royal" },
 ];
 
+// Illustrative locations for this project (not real shops): area names only.
 export const stores = [
-  { id: "1", name: "Kulfiwala - Connaught Place", address: "F-12, Block F, Connaught Place, New Delhi", phone: "+91 98765 43210", hours: "11:00 AM - 11:00 PM", lat: 28.6315, lng: 77.2167 },
-  { id: "2", name: "Kulfiwala - Chandni Chowk", address: "1456, Chandni Chowk, Old Delhi", phone: "+91 98765 43211", hours: "10:00 AM - 10:00 PM", lat: 28.6506, lng: 77.2303 },
-  { id: "3", name: "Kulfiwala - South Extension", address: "D-4, South Extension Part 2, New Delhi", phone: "+91 98765 43212", hours: "11:00 AM - 11:00 PM", lat: 28.5700, lng: 77.2219 },
-  { id: "4", name: "Kulfiwala - Lajpat Nagar", address: "Shop 23, Central Market, Lajpat Nagar", phone: "+91 98765 43213", hours: "10:30 AM - 10:30 PM", lat: 28.5677, lng: 77.2433 },
-  { id: "5", name: "Kulfiwala - Karol Bagh", address: "15/90, Ajmal Khan Road, Karol Bagh, New Delhi", phone: "+91 98765 43214", hours: "10:00 AM - 10:30 PM", lat: 28.6519, lng: 77.1905 },
-  { id: "6", name: "Kulfiwala - Sarojini Nagar", address: "Shop 8, Sarojini Nagar Market, New Delhi", phone: "+91 98765 43215", hours: "11:00 AM - 10:00 PM", lat: 28.5744, lng: 77.2001 },
-  { id: "7", name: "Kulfiwala - Khan Market", address: "52, Middle Lane, Khan Market, New Delhi", phone: "+91 98765 43216", hours: "11:00 AM - 11:00 PM", lat: 28.6005, lng: 77.2274 },
-  { id: "8", name: "Kulfiwala - Rajouri Garden", address: "J-Block, Main Market, Rajouri Garden, New Delhi", phone: "+91 98765 43217", hours: "10:30 AM - 10:30 PM", lat: 28.6492, lng: 77.1219 },
-  { id: "9", name: "Kulfiwala - Noida Sector 18", address: "Shop 201, Atta Market, Sector 18, Noida", phone: "+91 98765 43218", hours: "11:00 AM - 11:00 PM", lat: 28.5706, lng: 77.3219 },
-  { id: "10", name: "Kulfiwala - Gurugram", address: "SCO 45, Sector 29 Market, Gurugram", phone: "+91 98765 43219", hours: "11:00 AM - 11:30 PM", lat: 28.4595, lng: 77.0266 },
-  { id: "11", name: "Kulfiwala - Lucknow", address: "18/4, Hazratganj, Lucknow", phone: "+91 98765 43220", hours: "10:00 AM - 10:00 PM", lat: 26.8498, lng: 80.9467 },
-  { id: "12", name: "Kulfiwala - Jaipur", address: "MI Road, Near Panch Batti, Jaipur", phone: "+91 98765 43221", hours: "10:30 AM - 10:30 PM", lat: 26.9124, lng: 75.7873 },
+  { id: "1", name: "Kulfiwala - Connaught Place", address: "Connaught Place, New Delhi", hours: "11:00 AM - 11:00 PM" },
+  { id: "2", name: "Kulfiwala - Chandni Chowk", address: "Chandni Chowk, Old Delhi", hours: "10:00 AM - 10:00 PM" },
+  { id: "3", name: "Kulfiwala - South Extension", address: "South Extension, New Delhi", hours: "11:00 AM - 11:00 PM" },
+  { id: "4", name: "Kulfiwala - Lajpat Nagar", address: "Lajpat Nagar", hours: "10:30 AM - 10:30 PM" },
+  { id: "5", name: "Kulfiwala - Karol Bagh", address: "Karol Bagh, New Delhi", hours: "10:00 AM - 10:30 PM" },
+  { id: "6", name: "Kulfiwala - Sarojini Nagar", address: "Sarojini Nagar, New Delhi", hours: "11:00 AM - 10:00 PM" },
+  { id: "7", name: "Kulfiwala - Khan Market", address: "Khan Market, New Delhi", hours: "11:00 AM - 11:00 PM" },
+  { id: "8", name: "Kulfiwala - Rajouri Garden", address: "Rajouri Garden, New Delhi", hours: "10:30 AM - 10:30 PM" },
+  { id: "9", name: "Kulfiwala - Noida Sector 18", address: "Sector 18, Noida", hours: "11:00 AM - 11:00 PM" },
+  { id: "10", name: "Kulfiwala - Gurugram", address: "Sector 29, Gurugram", hours: "11:00 AM - 11:30 PM" },
+  { id: "11", name: "Kulfiwala - Lucknow", address: "Hazratganj, Lucknow", hours: "10:00 AM - 10:00 PM" },
+  { id: "12", name: "Kulfiwala - Jaipur", address: "MI Road, Jaipur", hours: "10:30 AM - 10:30 PM" },
 ];

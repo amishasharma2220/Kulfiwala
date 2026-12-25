@@ -515,6 +515,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fs-arrow, .fs-dot { transition: none; }
+  /* the title fit measures words straight after setting --fs; the site-wide
+     0.01ms reduced-motion transition would otherwise report the old size */
+  .fs-word, .fs-word-inner { transition: none; }
 }
 @media (max-width: 767px) and (max-height: 780px) {
   .fs-stage { --kh: 33svh; --cy: 50%; }

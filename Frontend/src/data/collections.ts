@@ -84,7 +84,7 @@ export const collections: Collection[] = [
   {
     category: "Fruity",
     headline: "A Taste of Summer.",
-    description: "Naturally fruity. Deliciously creamy.",
+    description: "Bright and fruity. Deliciously creamy.",
     listingTitle: "The Fruity Collection",
     image: hero("fruity", "Mango, strawberry, litchi, sitaphal and coconut kulfis floating with their fruit", portrait("fruity")),
   },
@@ -132,5 +132,5 @@ export const countLabel = (category: string) => {
     const groups = new Set(products.map((p) => p.category)).size;
     return `${n} Flavours · ${groups} Collections`;
   }
-  return `${n} Handcrafted ${n === 1 ? "Flavour" : "Flavours"}`;
+  return `${n} ${n === 1 ? "Flavour" : "Flavours"}`;
 };
